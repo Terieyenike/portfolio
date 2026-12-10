@@ -1,0 +1,72 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { createMarkdownProcessor } from "@astrojs/markdown-remark";
+import { autoNewTabExternalLinks } from "../../autoNewTabExternalLinks";
+
+interface Props {
+  items?: CollectionEntry<"blog">["data"]["faq"];
+}
+
+const { items } = Astro.props;
+const markdown = await createMarkdownProcessor({
+  syntaxHighlight: false,
+  remarkRehype: { allowDangerousHtml: false },
+  rehypePlugins: [[autoNewTabExternalLinks, { domain: Astro.url.hostname }]],
+});
+const renderedItems = await Promise.all((items ?? []).map(async (item) => ({
+  question: item.question,
+  answer: (await markdown.render(item.answer)).code,
+})));
+---
+
+{items && items.length > 0 && (
+  <section class="article-faq not-prose" aria-label="Frequently asked questions">
+    <p class="faq-label">FAQ</p>
+    <h2>Questions about this piece</h2>
+    <div class="faq-list">
+      {renderedItems.map(({ question, answer }) => (
+        <details class="faq-item" name="article-faq">
+          <summary>
+            <span>{question}</span>
+            <svg class="faq-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M3 10h14" />
+              <path class="faq-icon-vertical" d="M10 3v14" />
+            </svg>
+          </summary>
+          <div class="faq-answer" set:html={answer} />
+        </details>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .article-faq { --faq-divider: #737c62; margin-top: clamp(2.5rem, 6vw, 3.5rem); min-width: 0; color: var(--ink); }
+  :global(.dark) .article-faq { --faq-divider: #859176; }
+  .faq-label { margin: 0 0 .6rem; color: var(--olive); font: 700 .8rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; }
+  h2 { margin: 0 0 1.5rem; font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; line-height: 1.2; letter-spacing: -.04em; overflow-wrap: anywhere; }
+  .faq-list { border-top: 1px solid var(--faq-divider); }
+  .faq-item { border-bottom: 1px solid var(--faq-divider); border-left: 3px solid transparent; padding-left: clamp(.65rem, 2vw, 1rem); }
+  .faq-item:last-child { border-bottom: 0; }
+  .faq-item[open] { border-left-color: var(--olive); }
+  summary { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; min-height: 64px; padding: 1.2rem 0; font-size: clamp(1rem, 2.5vw, 1.15rem); font-weight: 700; line-height: 1.5; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { min-width: 0; overflow-wrap: anywhere; }
+  summary:hover { color: var(--olive); }
+  summary:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; border-radius: 2px; }
+  .faq-icon { flex-shrink: 0; margin-top: .2rem; color: var(--ink); }
+  details[open] summary, details[open] .faq-icon { color: var(--olive); }
+  details[open] .faq-icon-vertical { display: none; }
+  .faq-answer { margin: 0; padding: 0 2.25rem 1.25rem 0; color: var(--ink); font-size: 1rem; line-height: 1.8; overflow-wrap: anywhere; }
+  .faq-answer :global(p) { margin: 0 0 1rem; }
+  .faq-answer :global(> :last-child) { margin-bottom: 0; }
+  .faq-answer :global(a) { color: var(--olive); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+  .faq-answer :global(a:hover) { color: var(--ink); }
+  .faq-answer :global(a:focus-visible) { outline: 2px solid var(--olive); outline-offset: 3px; border-radius: 2px; }
+  .faq-answer :global(ul), .faq-answer :global(ol) { margin: 0 0 1rem; padding-left: 1.5rem; }
+  .faq-answer :global(ul) { list-style: disc; }
+  .faq-answer :global(ol) { list-style: decimal; }
+  @media (max-width: 600px) {
+    .faq-answer { padding-right: 0; }
+  }
+</style>
