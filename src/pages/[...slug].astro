@@ -7,6 +7,7 @@ import FormattedDate from "../components/FormattedDate.astro";
 import Author from "../components/Author.astro";
 import TableOfContent from "../components/widgets/TableOfContent.astro";
 import TLDR from "../components/widgets/TLDR.astro";
+import FAQ from "../components/widgets/FAQ.astro";
 import { slugify, calculateReadingTime } from "../utils";
 import { loadEnv } from "vite";
 
@@ -32,6 +33,7 @@ const {
     updatedDate,
     tags,
     tldr,
+    faq,
     canonicalUrl,
   },
 } = post;
@@ -173,6 +175,10 @@ const articleSchema = {
             <!-- Content -->
             <TLDR summary={tldr} />
             <Content />
+            <FAQ items={faq} />
+            <div class="article-support not-prose">
+              <p>Found this useful? You can <a href="https://www.buymeacoffee.com/eyenike" target="_blank" rel="noopener noreferrer">buy me a coffee<span class="sr-only"> (opens in a new tab)</span></a> to support more articles like this.</p>
+            </div>
             <div class="article-end not-prose">
               <a href="/blog/">Browse all articles <span aria-hidden="true">↗</span></a>
             </div>
@@ -270,7 +276,12 @@ document.addEventListener('DOMContentLoaded', function () {
 .article-main :global(.article-mobile-toc) { display: none; }
 .article-main :global(.article-cover) { margin: 0 0 2rem; }
 .article-main :global(.article-cover img) { display: block; width: 100%; max-height: 34rem; margin: 0; border-radius: 1rem; object-fit: contain; }
-.article-main :global(.article-end) { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.5rem; margin: 3rem 0 2rem; padding: 1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.article-support { margin: 3rem 0 0; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+.article-support p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.8; }
+.article-support a { color: var(--olive); font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+.article-support a:hover { color: var(--ink); }
+.article-support a:focus-visible { outline: 2px solid var(--olive); outline-offset: 4px; border-radius: 2px; }
+.article-main :global(.article-end) { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.5rem; margin: 0 0 2rem; padding: 1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .article-main :global(.article-end a) { color: var(--ink); font-size: .9rem; font-weight: 700; text-decoration-color: var(--olive); text-underline-offset: .25em; }
 .article-main :global(.article-end a:hover) { color: var(--olive); }
 .pre-wrapper { position: relative; }

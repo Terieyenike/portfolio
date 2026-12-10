@@ -83,6 +83,27 @@ readingTime: 4
 
 ---
 
+### Optional FAQs
+
+Add `faq` to a post's existing frontmatter to show expandable questions below
+the article. Omit it (or use `faq: []`) to hide the entire FAQ section.
+
+```yaml
+faq:
+  - question: "Who is this article for?"
+    answer: "Developers looking for a practical introduction to the topic."
+  - question: "Where should I start?"
+    answer: |
+      Start with the first example in the article.
+      Then adapt it to your own project.
+```
+
+Questions and answers must be non-empty text. Answers support Markdown, including
+links such as `[MCP docs](https://www.searchapi.io/integrations/mcp)`, emphasis,
+and lists. Separate paragraphs with a blank line. Raw HTML is not rendered. Each question
+starts collapsed. Opening a question automatically closes the previous answer;
+clicking the open question closes it.
+
 ## ⚙️ Customization
 
 - **Site settings:** Edit `src/consts.ts` for site title, description, and social links.

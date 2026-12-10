@@ -201,6 +201,13 @@ declare module 'astro:content' {
   collection: "blog";
   data: InferEntrySchema<"blog">
 } & { render(): Render[".md"] };
+"2026-12-10-searchapi/index.md": {
+	id: "2026-12-10-searchapi/index.md";
+  slug: "building-ai-product-discovery-engine-searchapi-mcp";
+  body: string;
+  collection: "blog";
+  data: InferEntrySchema<"blog">
+} & { render(): Render[".md"] };
 };
 
 	};

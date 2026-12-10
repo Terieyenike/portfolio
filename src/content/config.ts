@@ -13,6 +13,10 @@ const blog = defineCollection({
       updatedDate: z.coerce.date().optional(),
       tags: z.array(z.string()).optional(),
       tldr: z.string().optional(),
+      faq: z.array(z.object({
+        question: z.string().trim().min(1),
+        answer: z.string().trim().min(1),
+      })).optional(),
       canonicalUrl: z.string().url().optional(),
       coverImage: image()
         .refine((img) => img.width >= 960, {
