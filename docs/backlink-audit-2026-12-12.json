@@ -1,0 +1,626 @@
+{
+  "reviewed_on": "2026-12-12",
+  "website": "https://www.iamteri.tech/",
+  "portfolio_commit": "2af339c3",
+  "scope": {
+    "dev_article_metadata": 70,
+    "dev_article_body_checks_succeeded": 4,
+    "dev_rendered_article_checks": 1,
+    "hackernoon_recent_articles": 20,
+    "hashnode": "Homepage and existing external canonical source reviewed; full archive not audited",
+    "backlink_database": "Google Search Console Links report still processing; this is not a complete backlink index"
+  },
+  "domain_rating": {
+    "baseline": null,
+    "change": null,
+    "note": "No authenticated Ahrefs DR or complete referring-domain baseline was available. No score increase claimed. Multiple links from GitHub do not establish a new referring domain."
+  },
+  "completed_changes": [
+    {
+      "repository": "https://github.com/Terieyenike/searchapi_reddit_miner",
+      "change": "Added a link to the original SearchApi walkthrough and author website",
+      "commit": "788a9dfbfc7ee880646f92c41758238cf7c8a61c",
+      "verified": "README fetched again after update"
+    },
+    {
+      "repository": "https://github.com/Terieyenike/bright_data",
+      "change": "Added a link to the original Bright Data MCP walkthrough and author website",
+      "commit": "9e79da4fa8dac54048e17fe0770d2d83baa6283a",
+      "verified": "README fetched again after update"
+    },
+    {
+      "repository": "https://github.com/Terieyenike/Terieyenike",
+      "change": "Added two recent tutorial links; normalized existing website and blog links to the canonical www host",
+      "commit": "fc027020ac361709b4e6423a15833f3d162c3037",
+      "verified": "README fetched again after update"
+    }
+  ],
+  "preserved": [
+    "All five DEV copies whose originals are on iamteri.tech already declare the correct original article canonical URLs.",
+    "The SearchApi DEV page also renders a visible Originally published source backlink; the absence of a backlink in body_html alone is not a defect.",
+    "The SearchApi and Bright Data HackerNoon copies already declare the correct portfolio canonicals.",
+    "The Cloudinary caption article originally published on Hashnode retains its external canonical. No canonical was redirected to an unrelated homepage.",
+    "DEV, HackerNoon, Hashnode, GitHub and Virtual Coffee already link to the website. Root-domain links redirect to the www host; they were not reported as broken."
+  ],
+  "pending_changes": [
+    {
+      "url": "https://hackernoon.com/building-an-ai-product-discovery-engine-with-searchapi-mcp",
+      "action": "Add visible original-source attribution linking to https://www.iamteri.tech/building-ai-product-discovery-engine-searchapi-mcp/",
+      "text": "Originally published on [Teri Eyenike's website](https://www.iamteri.tech/building-ai-product-discovery-engine-searchapi-mcp/).",
+      "status": "Requires login to the existing HackerNoon author account"
+    },
+    {
+      "url": "https://hackernoon.com/how-to-scrape-any-website-using-bright-data-mcp-server-and-ai-agents",
+      "action": "Add visible original-source attribution linking to https://www.iamteri.tech/bright-data-mcp/",
+      "text": "Originally published on [Teri Eyenike's website](https://www.iamteri.tech/bright-data-mcp/).",
+      "status": "Requires login to the existing HackerNoon author account"
+    }
+  ],
+  "limitations": [
+    "Two selected DEV body requests were rate-limited; canonical metadata remained available from the listing endpoint.",
+    "The New Stack pages returned access errors; no missing or broken author backlink is asserted.",
+    "The HackerNoon Google login opened onboarding rather than access to the existing writer profile. No onboarding or new profile was completed.",
+    "A full DR improvement strategy needs relevant editorial links from additional independent domains; no outreach messages were sent."
+  ],
+  "dev_metadata": [
+    {
+      "title": "Building an AI Product Discovery Engine with SearchApi MCP",
+      "url": "https://dev.to/terieyenike/building-an-ai-product-discovery-engine-with-searchapi-mcp-464d",
+      "canonical": "https://www.iamteri.tech/building-ai-product-discovery-engine-searchapi-mcp/"
+    },
+    {
+      "title": "How to Scrape Any Website Using Bright Data MCP Server and AI Agents",
+      "url": "https://dev.to/terieyenike/how-to-scrape-any-website-using-bright-data-mcp-server-and-ai-agents-ecj",
+      "canonical": "https://www.iamteri.tech/bright-data-mcp/"
+    },
+    {
+      "title": "Build in Public (Data Engineering): Day Zero",
+      "url": "https://dev.to/terieyenike/build-in-public-data-engineering-day-zero-2c65",
+      "canonical": "https://dev.to/terieyenike/build-in-public-data-engineering-day-zero-2c65"
+    },
+    {
+      "title": "Build a Serverless Distance Calculator on AWS (Amplify, Lambda, API Gateway & DynamoDB)",
+      "url": "https://dev.to/aws-builders/build-a-serverless-distance-calculator-on-aws-amplify-lambda-api-gateway-dynamodb-2jdn",
+      "canonical": "https://www.iamteri.tech/aws-serverless-distance-calculator/"
+    },
+    {
+      "title": "Build a Content-Aware Media Cropper Using AI, Cloudinary, and Streamlit",
+      "url": "https://dev.to/terieyenike/build-a-content-aware-media-cropper-using-ai-cloudinary-and-streamlit-3cln",
+      "canonical": "https://www.iamteri.tech/ai-content-aware-cropper-cloudinary/"
+    },
+    {
+      "title": "Cloud 101: A No-Fluff Guide to AWS Concepts That Matter",
+      "url": "https://dev.to/aws-builders/cloud-101-a-no-fluff-guide-to-aws-concepts-that-matter-35n7",
+      "canonical": "https://www.iamteri.tech/cloud-101-guide-to-aws-concepts/"
+    },
+    {
+      "title": "SQL fundamentals and databases",
+      "url": "https://dev.to/terieyenike/sql-fundamentals-and-databases-bom",
+      "canonical": "https://www.linkedin.com/pulse/sql-fundamentals-databases-teri-eyenike-bhxof/?trackingId=zDZiuSKVk8CNEn3For6tQg%3D%3D"
+    },
+    {
+      "title": "Boost Your Productivity with Momentum Builder: A Web App to Overcome Procrastination and Track Progress",
+      "url": "https://dev.to/terieyenike/boost-your-productivity-with-momentum-builder-a-web-app-to-overcome-procrastination-and-track-eco",
+      "canonical": "https://dev.to/terieyenike/boost-your-productivity-with-momentum-builder-a-web-app-to-overcome-procrastination-and-track-eco"
+    },
+    {
+      "title": "Convert Emojis to Text in SMS with Infobip: A Step-by-Step Guide",
+      "url": "https://dev.to/terieyenike/convert-emojis-to-text-in-sms-with-infobip-a-step-by-step-guide-1gjo",
+      "canonical": "https://dev.to/terieyenike/convert-emojis-to-text-in-sms-with-infobip-a-step-by-step-guide-1gjo"
+    },
+    {
+      "title": "Check out this project you can use your voice to transcribe and translate into text.",
+      "url": "https://dev.to/terieyenike/check-out-this-project-you-can-use-your-voice-to-transcribe-and-translate-into-text-417g",
+      "canonical": "https://dev.to/terieyenike/check-out-this-project-you-can-use-your-voice-to-transcribe-and-translate-into-text-417g"
+    },
+    {
+      "title": "Building an AI Voice Application in Streamlit using OpenAI",
+      "url": "https://dev.to/terieyenike/building-a-voice-transcription-and-translation-app-with-openai-whisper-and-streamlit-43mm",
+      "canonical": "https://dev.to/terieyenike/building-a-voice-transcription-and-translation-app-with-openai-whisper-and-streamlit-43mm"
+    },
+    {
+      "title": "Building a Console-Based Calculator in C#",
+      "url": "https://dev.to/terieyenike/building-a-console-based-calculator-in-c-1846",
+      "canonical": "https://dev.to/terieyenike/building-a-console-based-calculator-in-c-1846"
+    },
+    {
+      "title": "Getting Started with C# and .NET Development: A Beginner's Guide",
+      "url": "https://dev.to/terieyenike/getting-started-with-c-and-net-development-a-beginners-guide-48dl",
+      "canonical": "https://dev.to/terieyenike/getting-started-with-c-and-net-development-a-beginners-guide-48dl"
+    },
+    {
+      "title": "How to Use Cloudinary AI to Write Better Image Captions",
+      "url": "https://dev.to/terieyenike/how-to-use-cloudinary-ai-to-write-better-image-captions-5hej",
+      "canonical": "https://terieyenike.hashnode.dev/ai-for-photo-captions-with-cloudinary"
+    },
+    {
+      "title": "Image generation with DALL-E and Pinata",
+      "url": "https://dev.to/terieyenike/image-generation-with-dall-e-and-pinata-2ca5",
+      "canonical": "https://dev.to/terieyenike/image-generation-with-dall-e-and-pinata-2ca5"
+    },
+    {
+      "title": "Build a Python Snake Game with LLM",
+      "url": "https://dev.to/terieyenike/build-a-python-snake-game-with-llm-5h47",
+      "canonical": "https://dev.to/terieyenike/build-a-python-snake-game-with-llm-5h47"
+    },
+    {
+      "title": "Plotting and Data Visualization with Matplotlib",
+      "url": "https://dev.to/terieyenike/plotting-and-data-visualization-with-matplotlib-278j",
+      "canonical": "https://dev.to/terieyenike/plotting-and-data-visualization-with-matplotlib-278j"
+    },
+    {
+      "title": "NumPy Arrays: An Introduction",
+      "url": "https://dev.to/terieyenike/numpy-arrays-an-introduction-ibk",
+      "canonical": "https://dev.to/terieyenike/numpy-arrays-an-introduction-ibk"
+    },
+    {
+      "title": "Analyzing Bright Data vs ScraperAPI: A Comparative Evaluation",
+      "url": "https://dev.to/terieyenike/analyzing-bright-data-vs-scraperapi-a-comparative-evaluation-43d9",
+      "canonical": "https://dev.to/terieyenike/analyzing-bright-data-vs-scraperapi-a-comparative-evaluation-43d9"
+    },
+    {
+      "title": "Building Secure Neon-Infused Web Apps with Auth0, Express, and EJS",
+      "url": "https://dev.to/terieyenike/building-secure-neon-infused-web-apps-with-auth0-express-and-ejs-32dn",
+      "canonical": "https://dev.to/terieyenike/building-secure-neon-infused-web-apps-with-auth0-express-and-ejs-32dn"
+    },
+    {
+      "title": "How to Use Pandas for Data Analysis",
+      "url": "https://dev.to/terieyenike/how-to-use-pandas-for-data-analysis-3gg2",
+      "canonical": "https://dev.to/terieyenike/how-to-use-pandas-for-data-analysis-3gg2"
+    },
+    {
+      "title": "Bright Data Success Stories: Realizing the Impact of Ethical Web Scraping",
+      "url": "https://dev.to/terieyenike/bright-data-success-stories-realizing-the-impact-of-ethical-web-scraping-8cg",
+      "canonical": "https://terieyenike.hashnode.dev/ethical-web-scraping"
+    },
+    {
+      "title": "What is Machine Learning?",
+      "url": "https://dev.to/terieyenike/what-is-machine-learning-3j3e",
+      "canonical": "https://dev.to/terieyenike/what-is-machine-learning-3j3e"
+    },
+    {
+      "title": "Building an Efficient Waitlist App with Next.js and Xata",
+      "url": "https://dev.to/terieyenike/building-an-efficient-waitlist-app-with-nextjs-and-xata-caf",
+      "canonical": "https://dev.to/terieyenike/building-an-efficient-waitlist-app-with-nextjs-and-xata-caf"
+    },
+    {
+      "title": "Django Views and URLs Explained",
+      "url": "https://dev.to/terieyenike/django-views-and-urls-explained-270l",
+      "canonical": "https://dev.to/terieyenike/django-views-and-urls-explained-270l"
+    },
+    {
+      "title": "What is Django: First Impressions?",
+      "url": "https://dev.to/terieyenike/what-is-django-first-impressions-3m60",
+      "canonical": "https://dev.to/terieyenike/what-is-django-first-impressions-3m60"
+    },
+    {
+      "title": "Using Scraping Browser and GPT for Actionable Product Insights",
+      "url": "https://dev.to/terieyenike/using-scraping-browser-and-gpt-for-actionable-product-insights-5bl9",
+      "canonical": "https://hackernoon.com/using-scraping-browser-and-gpt-for-actionable-product-insights"
+    },
+    {
+      "title": "How to Build a Tip Calculator in the Command Line with Python",
+      "url": "https://dev.to/terieyenike/how-to-build-a-tip-calculator-in-the-command-line-with-python-4ed2",
+      "canonical": "https://hackernoon.com/how-to-build-a-tip-calculator-in-python"
+    },
+    {
+      "title": "Creating APIs with Flask and testing in Postman",
+      "url": "https://dev.to/terieyenike/creating-apis-with-flask-and-testing-in-postman-2ojn",
+      "canonical": "https://dev.to/terieyenike/creating-apis-with-flask-and-testing-in-postman-2ojn"
+    },
+    {
+      "title": "Sveltekit and Appwrite Cloud: How to build a list app",
+      "url": "https://dev.to/terieyenike/sveltekit-and-appwrite-cloud-how-to-build-a-list-app-2174",
+      "canonical": "https://hackernoon.com/sveltekit-and-appwrite-cloud-how-to-build-a-list-app"
+    },
+    {
+      "title": "Convert Design To code Integrating Appwrite Cloud With Dhiwise",
+      "url": "https://dev.to/terieyenike/convert-design-to-code-integrating-appwrite-cloud-with-dhiwise-o50",
+      "canonical": "https://dev.to/terieyenike/convert-design-to-code-integrating-appwrite-cloud-with-dhiwise-o50"
+    },
+    {
+      "title": "How to Scrape Large Datasets at Scale",
+      "url": "https://dev.to/terieyenike/how-to-scrape-large-datasets-at-scale-1pii",
+      "canonical": "https://hackernoon.com/how-to-scrape-large-datasets-at-scale"
+    },
+    {
+      "title": "Scraping the unscrapable in Python using Playwright",
+      "url": "https://dev.to/terieyenike/scraping-the-unscrapable-in-python-using-playwright-30l",
+      "canonical": "https://hackernoon.com/scraping-the-unscrapable-in-python-using-playwright"
+    },
+    {
+      "title": "Web scraping using a headless browser in NodeJS",
+      "url": "https://dev.to/terieyenike/web-scraping-using-a-headless-browser-in-nodejs-381l",
+      "canonical": "https://hackernoon.com/web-scraping-using-a-headless-browser-in-nodejs"
+    },
+    {
+      "title": "How to use Appwrite cloud database in your Nuxt.js app",
+      "url": "https://dev.to/hackmamba/how-to-use-appwrite-cloud-database-in-your-nuxtjs-app-3e99",
+      "canonical": "https://dev.to/hackmamba/how-to-use-appwrite-cloud-database-in-your-nuxtjs-app-3e99"
+    },
+    {
+      "title": "Web Automation with Python and Selenium",
+      "url": "https://dev.to/terieyenike/web-automation-with-python-and-selenium-be",
+      "canonical": "https://hackernoon.com/web-automation-with-python-and-selenium"
+    },
+    {
+      "title": "Build a testimonial page with Appwrite Cloud using Nuxt",
+      "url": "https://dev.to/hackmamba/build-a-testimonial-page-with-appwrite-cloud-using-nuxt-306k",
+      "canonical": "https://dev.to/hackmamba/build-a-testimonial-page-with-appwrite-cloud-using-nuxt-306k"
+    },
+    {
+      "title": "How to create environment variables in Nuxt.js",
+      "url": "https://dev.to/hackmamba/how-to-create-environment-variables-in-nuxtjs-2dh4",
+      "canonical": "https://dev.to/hackmamba/how-to-create-environment-variables-in-nuxtjs-2dh4"
+    },
+    {
+      "title": "Deploy static websites to Amazon S3",
+      "url": "https://dev.to/aws-builders/deploy-static-websites-to-amazon-s3-49lf",
+      "canonical": "https://dev.to/aws-builders/deploy-static-websites-to-amazon-s3-49lf"
+    },
+    {
+      "title": "Deploy Flask to Amazon Elastic Beanstalk",
+      "url": "https://dev.to/aws-builders/deploy-flask-to-amazon-elastic-beanstalk-43g5",
+      "canonical": "https://dev.to/aws-builders/deploy-flask-to-amazon-elastic-beanstalk-43g5"
+    },
+    {
+      "title": "How to use Postman for API testing",
+      "url": "https://dev.to/terieyenike/how-to-use-postman-for-api-testing-10cl",
+      "canonical": "https://dev.to/terieyenike/how-to-use-postman-for-api-testing-10cl"
+    },
+    {
+      "title": "How to work with multiple GitHub accounts",
+      "url": "https://dev.to/terieyenike/how-to-work-with-multiple-github-accounts-3eh9",
+      "canonical": "https://dev.to/terieyenike/how-to-work-with-multiple-github-accounts-3eh9"
+    },
+    {
+      "title": "Creating a customized medication dashboard in NuxtJS",
+      "url": "https://dev.to/hackmamba/creating-a-customized-medication-dashboard-in-nuxtjs-23i9",
+      "canonical": "https://dev.to/hackmamba/creating-a-customized-medication-dashboard-in-nuxtjs-23i9"
+    },
+    {
+      "title": "How to upload images to Cloudinary using Express and Template Engines",
+      "url": "https://dev.to/terieyenike/how-to-upload-images-to-cloudinary-using-express-and-template-engines-7g4",
+      "canonical": "https://dev.to/terieyenike/how-to-upload-images-to-cloudinary-using-express-and-template-engines-7g4"
+    },
+    {
+      "title": "5 reasons to consider Next.js for your next projects",
+      "url": "https://dev.to/terieyenike/5-reasons-to-consider-nextjs-for-your-next-projects-4m38",
+      "canonical": "https://hackernoon.com/5-reasons-to-consider-nextjs-for-your-next-projects"
+    },
+    {
+      "title": "How to use Bash",
+      "url": "https://dev.to/terieyenike/how-to-use-bash-17ko",
+      "canonical": "https://dev.to/terieyenike/how-to-use-bash-17ko"
+    },
+    {
+      "title": "How to use Vercel CLI for deployment",
+      "url": "https://dev.to/terieyenike/how-to-use-vercel-cli-for-deployment-361f",
+      "canonical": "https://dev.to/terieyenike/how-to-use-vercel-cli-for-deployment-361f"
+    },
+    {
+      "title": "Pre-Generated SDK Libraries That Help You Build Apps Faster",
+      "url": "https://dev.to/hackmamba/pre-generated-sdk-libraries-that-help-you-build-apps-faster-4fig",
+      "canonical": "https://dev.to/hackmamba/pre-generated-sdk-libraries-that-help-you-build-apps-faster-4fig"
+    },
+    {
+      "title": "How to Build Forms in Next Using Xata and Cloudinary",
+      "url": "https://dev.to/hackmamba/how-to-build-forms-in-next-using-xata-and-cloudinary-49fo",
+      "canonical": "https://dev.to/hackmamba/how-to-build-forms-in-next-using-xata-and-cloudinary-49fo"
+    },
+    {
+      "title": "Build a Job Board with Next Using Xata and Cloudinary",
+      "url": "https://dev.to/hackmamba/build-a-job-board-with-next-using-xata-and-cloudinary-l56",
+      "canonical": "https://dev.to/hackmamba/build-a-job-board-with-next-using-xata-and-cloudinary-l56"
+    },
+    {
+      "title": "How to Password Protect Websites with Amplify Console",
+      "url": "https://dev.to/aws-builders/how-to-password-protect-websites-with-amplify-console-1dd6",
+      "canonical": "https://dev.to/aws-builders/how-to-password-protect-websites-with-amplify-console-1dd6"
+    },
+    {
+      "title": "The Best Online Editors for Creating Web Dev Projects",
+      "url": "https://dev.to/terieyenike/the-best-online-editors-for-creating-web-dev-projects-3eo8",
+      "canonical": "https://www.showwcase.com/show/15311/the-best-online-editors-for-creating-web-dev-projects"
+    },
+    {
+      "title": "How to Build an Image Gallery with Amplify UI",
+      "url": "https://dev.to/aws-builders/how-to-build-an-image-gallery-with-amplify-ui-4mal",
+      "canonical": "https://dev.to/aws-builders/how-to-build-an-image-gallery-with-amplify-ui-4mal"
+    },
+    {
+      "title": "Data Visualization Using Chart.js and Gatsby",
+      "url": "https://dev.to/terieyenike/data-visualization-using-chartjs-and-gatsby-2die",
+      "canonical": "https://hackernoon.com/data-visualization-using-chartjs-and-gatsby"
+    },
+    {
+      "title": "How to Deploy a React App to Heroku in 5 Minutes in 5 Easy Steps",
+      "url": "https://dev.to/terieyenike/how-to-deploy-a-react-app-to-heroku-in-5-minutes-in-5-easy-steps-80o",
+      "canonical": "https://hackernoon.com/how-to-deploy-a-react-app-to-heroku-in-5-minutes-in-5-easy-steps"
+    },
+    {
+      "title": "How to Build an Income Tracker Using Vue.js and Appwrite",
+      "url": "https://dev.to/terieyenike/how-to-build-an-income-tracker-using-vuejs-and-appwrite-1989",
+      "canonical": "https://dev.to/terieyenike/how-to-build-an-income-tracker-using-vuejs-and-appwrite-1989"
+    },
+    {
+      "title": "Appwrite Hackathon Submission - Income Tracker",
+      "url": "https://dev.to/terieyenike/appwrite-hackathon-submission-income-tracker-5b19",
+      "canonical": "https://dev.to/terieyenike/appwrite-hackathon-submission-income-tracker-5b19"
+    },
+    {
+      "title": "Implement Quick Blog Comments in VueJS",
+      "url": "https://dev.to/hackmamba/implement-quick-blog-comments-in-vuejs-457j",
+      "canonical": "https://dev.to/hackmamba/implement-quick-blog-comments-in-vuejs-457j"
+    },
+    {
+      "title": "2021: Kaizen or Nothing",
+      "url": "https://dev.to/terieyenike/2021-kaizen-or-nothing-2c57",
+      "canonical": "https://dev.to/terieyenike/2021-kaizen-or-nothing-2c57"
+    },
+    {
+      "title": "What is memoization in JavaScript?",
+      "url": "https://dev.to/terieyenike/what-is-memoization-in-javascript-1mep",
+      "canonical": "https://dev.to/terieyenike/what-is-memoization-in-javascript-1mep"
+    },
+    {
+      "title": "How to Build a Web Scraper With Node.JS",
+      "url": "https://dev.to/terieyenike/how-to-build-a-web-scraper-with-nodejs-f6h",
+      "canonical": "https://dev.to/terieyenike/how-to-build-a-web-scraper-with-nodejs-f6h"
+    },
+    {
+      "title": "5 HTML SEO Tips To Rank Higher in Google",
+      "url": "https://dev.to/terieyenike/5-html-seo-tips-to-rank-higher-in-google-3e4j",
+      "canonical": "https://dev.to/terieyenike/5-html-seo-tips-to-rank-higher-in-google-3e4j"
+    },
+    {
+      "title": "How to Create a Video Landing Page with HTML and CSS",
+      "url": "https://dev.to/terieyenike/create-a-video-landing-page-with-html-and-css-9b",
+      "canonical": "https://dev.to/terieyenike/create-a-video-landing-page-with-html-and-css-9b"
+    },
+    {
+      "title": "How to create a proxy server on Heroku",
+      "url": "https://dev.to/terieyenike/how-to-create-a-proxy-server-on-heroku-5b5c",
+      "canonical": "https://dev.to/terieyenike/how-to-create-a-proxy-server-on-heroku-5b5c"
+    },
+    {
+      "title": "How to display a password in a form input using React Hooks",
+      "url": "https://dev.to/terieyenike/how-to-show-hide-input-password-using-react-hooks-27n6",
+      "canonical": "https://dev.to/terieyenike/how-to-show-hide-input-password-using-react-hooks-27n6"
+    },
+    {
+      "title": "Create a Currency Converter with HTML, CSS, and JavaScript",
+      "url": "https://dev.to/terieyenike/currency-converter-how-to-create-yours-3bb1",
+      "canonical": "https://dev.to/terieyenike/currency-converter-how-to-create-yours-3bb1"
+    },
+    {
+      "title": "Building a portfolio site - DO Hackathon",
+      "url": "https://dev.to/terieyenike/building-a-portfolio-site-do-hackathon-3a6j",
+      "canonical": "https://dev.to/terieyenike/building-a-portfolio-site-do-hackathon-3a6j"
+    },
+    {
+      "title": "How to Deploy React Apps to Github",
+      "url": "https://dev.to/terieyenike/how-to-deploy-react-apps-to-github-2e5m",
+      "canonical": "https://dev.to/terieyenike/how-to-deploy-react-apps-to-github-2e5m"
+    },
+    {
+      "title": "Processing Images in Python with Pillow",
+      "url": "https://dev.to/terieyenike/process-images-with-python-pil-54l7",
+      "canonical": "https://dev.to/terieyenike/process-images-with-python-pil-54l7"
+    },
+    {
+      "title": "Dog App: Using Javascript with an API",
+      "url": "https://dev.to/terieyenike/dog-app-using-javascript-with-an-api-j09",
+      "canonical": "https://dev.to/terieyenike/dog-app-using-javascript-with-an-api-j09"
+    }
+  ],
+  "selected_dev_body_checks": [
+    {
+      "url": "https://dev.to/terieyenike/building-an-ai-product-discovery-engine-with-searchapi-mcp-464d",
+      "title": "Building an AI Product Discovery Engine with SearchApi MCP",
+      "canonical": "https://www.iamteri.tech/building-ai-product-discovery-engine-searchapi-mcp/",
+      "body_backlinks": []
+    },
+    {
+      "url": "https://dev.to/terieyenike/how-to-scrape-any-website-using-bright-data-mcp-server-and-ai-agents-ecj",
+      "title": "How to Scrape Any Website Using Bright Data MCP Server and AI Agents",
+      "canonical": "https://www.iamteri.tech/bright-data-mcp/",
+      "body_backlinks": []
+    },
+    {
+      "url": "https://dev.to/aws-builders/build-a-serverless-distance-calculator-on-aws-amplify-lambda-api-gateway-dynamodb-2jdn",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "url": "https://dev.to/terieyenike/build-a-content-aware-media-cropper-using-ai-cloudinary-and-streamlit-3cln",
+      "title": "Build a Content-Aware Media Cropper Using AI, Cloudinary, and Streamlit",
+      "canonical": "https://www.iamteri.tech/ai-content-aware-cropper-cloudinary/",
+      "body_backlinks": []
+    },
+    {
+      "url": "https://dev.to/aws-builders/cloud-101-a-no-fluff-guide-to-aws-concepts-that-matter-35n7",
+      "title": "Cloud 101: A No-Fluff Guide to AWS Concepts That Matter",
+      "canonical": "https://www.iamteri.tech/cloud-101-guide-to-aws-concepts/",
+      "body_backlinks": []
+    },
+    {
+      "url": "https://dev.to/terieyenike/how-to-use-cloudinary-ai-to-write-better-image-captions-5hej",
+      "error": "HTTP Error 429: Too Many Requests"
+    }
+  ],
+  "dev_rendered_check": {
+    "url": "https://dev.to/terieyenike/building-an-ai-product-discovery-engine-with-searchapi-mcp-464d",
+    "visible_original_link": "https://www.iamteri.tech/building-ai-product-discovery-engine-searchapi-mcp/",
+    "rel": "",
+    "note": "Verified in full public HTML, outside body_html"
+  },
+  "hackernoon_checks": [
+    {
+      "title": "Building an AI Product Discovery Engine with SearchApi MCP",
+      "url": "https://hackernoon.com/building-an-ai-product-discovery-engine-with-searchapi-mcp",
+      "canonical": [
+        "https://www.iamteri.tech/building-ai-product-discovery-engine-searchapi-mcp/"
+      ],
+      "backlinks": []
+    },
+    {
+      "title": "How to Scrape Any Website Using Bright Data MCP Server and AI Agents",
+      "url": "https://hackernoon.com/how-to-scrape-any-website-using-bright-data-mcp-server-and-ai-agents",
+      "canonical": [
+        "https://www.iamteri.tech/bright-data-mcp/"
+      ],
+      "backlinks": []
+    },
+    {
+      "title": "How to Build a Voice Transcription and Translation App with OpenAI Whisper and Streamlit",
+      "url": "https://hackernoon.com/building-a-voice-transcription-and-translation-app-with-openai-whisper-and-streamlit-dev-community",
+      "canonical": [
+        "https://hackernoon.com/building-a-voice-transcription-and-translation-app-with-openai-whisper-and-streamlit-dev-community"
+      ],
+      "backlinks": []
+    },
+    {
+      "title": "Streamlining AI Data Collection with Bright Data’s Scraping Browser",
+      "url": "https://hackernoon.com/streamlining-ai-data-collection-with-bright-datas-scraping-browser",
+      "canonical": [
+        "https://hackernoon.com/streamlining-ai-data-collection-with-bright-datas-scraping-browser"
+      ],
+      "backlinks": []
+    },
+    {
+      "title": "Harnessing Public Web Data for AI",
+      "url": "https://hackernoon.com/harnessing-public-web-data-for-ai",
+      "canonical": [
+        "https://hackernoon.com/harnessing-public-web-data-for-ai"
+      ],
+      "backlinks": []
+    },
+    {
+      "title": "Building LLMs with the Right Data Mix",
+      "url": "https://hackernoon.com/building-llms-with-the-right-data-mix",
+      "canonical": [
+        "https://hackernoon.com/building-llms-with-the-right-data-mix"
+      ],
+      "backlinks": []
+    },
+    {
+      "title": "Building an Efficient Waitlist App with Next.js and Xata",
+      "url": "https://hackernoon.com/building-an-efficient-waitlist-app-with-nextjs-and-xata",
+      "canonical": [
+        "https://hackernoon.com/building-an-efficient-waitlist-app-with-nextjs-and-xata"
+      ],
+      "backlinks": []
+    },
+    {
+      "title": "Convert Design To code Integrating Appwrite Cloud With Dhiwise",
+      "url": "https://hackernoon.com/convert-design-to-code-integrating-appwrite-cloud-with-dhiwise",
+      "canonical": [
+        "https://hackernoon.com/convert-design-to-code-integrating-appwrite-cloud-with-dhiwise"
+      ],
+      "backlinks": []
+    },
+    {
+      "title": "Using Scraping Browser and GPT for Actionable Product Insights",
+      "url": "https://hackernoon.com/using-scraping-browser-and-gpt-for-actionable-product-insights",
+      "canonical": [
+        "https://hackernoon.com/using-scraping-browser-and-gpt-for-actionable-product-insights"
+      ],
+      "backlinks": []
+    },
+    {
+      "title": "How to Scrape Large Datasets at Scale",
+      "url": "https://hackernoon.com/how-to-scrape-large-datasets-at-scale",
+      "canonical": [
+        "https://hackernoon.com/how-to-scrape-large-datasets-at-scale"
+      ],
+      "backlinks": []
+    },
+    {
+      "title": "Scraping the unscrapable in Python using Playwright",
+      "url": "https://hackernoon.com/scraping-the-unscrapable-in-python-using-playwright",
+      "canonical": [
+        "https://hackernoon.com/scraping-the-unscrapable-in-python-using-playwright"
+      ],
+      "backlinks": []
+    },
+    {
+      "title": "Web scraping using a headless browser in NodeJS",
+      "url": "https://hackernoon.com/web-scraping-using-a-headless-browser-in-nodejs",
+      "canonical": [
+        "https://hackernoon.com/web-scraping-using-a-headless-browser-in-nodejs"
+      ],
+      "backlinks": []
+    },
+    {
+      "title": "Empowering your Digital Journey: Exploring the World of Ionos Cloud Services",
+      "url": "https://hackernoon.com/empowering-your-digital-journey-exploring-the-world-of-ionos-cloud-services",
+      "canonical": [
+        "https://hackernoon.com/empowering-your-digital-journey-exploring-the-world-of-ionos-cloud-services"
+      ],
+      "backlinks": []
+    },
+    {
+      "title": "Sveltekit and Appwrite Cloud: How to build a list app",
+      "url": "https://hackernoon.com/sveltekit-and-appwrite-cloud-how-to-build-a-list-app",
+      "canonical": [
+        "https://hackernoon.com/sveltekit-and-appwrite-cloud-how-to-build-a-list-app"
+      ],
+      "backlinks": []
+    },
+    {
+      "title": " How to Use Multiple GitHub Accounts",
+      "url": "https://hackernoon.com/how-to-use-multiple-github-accounts",
+      "canonical": [
+        "https://hackernoon.com/how-to-use-multiple-github-accounts"
+      ],
+      "backlinks": []
+    },
+    {
+      "title": "How to use Bash",
+      "url": "https://hackernoon.com/how-to-use-bash",
+      "canonical": [
+        "https://hackernoon.com/how-to-use-bash"
+      ],
+      "backlinks": []
+    },
+    {
+      "title": "5 reasons to consider Next.js for your next projects",
+      "url": "https://hackernoon.com/5-reasons-to-consider-nextjs-for-your-next-projects",
+      "canonical": [
+        "https://hackernoon.com/5-reasons-to-consider-nextjs-for-your-next-projects"
+      ],
+      "backlinks": []
+    },
+    {
+      "title": "What is Customer Data Platform?",
+      "url": "https://hackernoon.com/what-is-customer-data-platform",
+      "canonical": [
+        "https://hackernoon.com/what-is-customer-data-platform"
+      ],
+      "backlinks": []
+    },
+    {
+      "title": "WTF Do Product Managers Do?",
+      "url": "https://hackernoon.com/wtf-do-product-managers-do",
+      "canonical": [
+        "https://hackernoon.com/wtf-do-product-managers-do"
+      ],
+      "backlinks": []
+    },
+    {
+      "title": "Personal Online Security: How to Stay Safe Online",
+      "url": "https://hackernoon.com/personal-online-security-how-to-stay-safe-online",
+      "canonical": [
+        "https://hackernoon.com/personal-online-security-how-to-stay-safe-online"
+      ],
+      "backlinks": []
+    }
+  ],
+  "existing_website_link_sources": [
+    "https://dev.to/terieyenike",
+    "https://hackernoon.com/u/terieyenike",
+    "https://terieyenike.hashnode.dev/",
+    "https://github.com/Terieyenike",
+    "https://virtualcoffee.io/members"
+  ]
+}
