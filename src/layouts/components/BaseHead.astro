@@ -13,6 +13,7 @@ interface Props {
   pageSchema?: Record<string, unknown>;
   noIndex?: boolean;
   pageType?: "website" | "article";
+  markdownUrl?: string;
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   description = SITE_DESCRIPTION,
   image = "https://res.cloudinary.com/terieyenike/image/upload/v1748796012/teri_eyenike_skwuyb.png",
   canonicalUrl,
+  markdownUrl,
   pageSchema,
   noIndex = false,
   pageType = "website",
@@ -99,6 +101,7 @@ const structuredData = JSON.stringify({ "@context": "https://schema.org", "@grap
 </script>
 <link rel="alternate" type="application/rss+xml" title={`${SITE_TITLE} RSS feed`} href="/rss.xml" />
 <link rel="describedby" href="/llms.txt" />
+{markdownUrl && <link rel="alternate" type="text/markdown" title="Article as Markdown" href={markdownUrl} />}
 <meta name="generator" content={Astro.generator} />
 
 <!-- Canonical URL -->

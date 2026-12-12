@@ -35,3 +35,8 @@ Here's a walkthrough of the final product [in this demo](https://www.youtube.com
 The code is public for viewing, check [this repo](https://github.com/Terieyenike/bright_data).
 
 Let me know what you think by giving [this app](https://bright-two.vercel.app/) a try and searching for your favorite Nike sneaker.
+
+
+## More on MCP and AI agents
+
+To use live search data for product research, follow my guide to [building an AI product discovery engine with SearchApi MCP](/building-ai-product-discovery-engine-searchapi-mcp/). It uses Reddit discussions to identify problems worth solving.

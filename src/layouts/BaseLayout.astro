@@ -6,14 +6,14 @@ import BackToTop from '../components/BackToTop.astro';
 import { loadEnv } from 'vite';
 
 const { GTAG_MEASUREMENT_ID } = loadEnv(process.env.NODE_ENV || 'production', process.cwd(), '');
-const { title, description, image, canonicalUrl, pageSchema, noIndex, pageType } = Astro.props;
+const { title, description, image, canonicalUrl, pageSchema, noIndex, pageType, markdownUrl } = Astro.props;
 const showBackToTop = Astro.url.pathname !== '/contact/';
 ---
 
 <!doctype html>
 <html lang='en'>
 	<head>
-		<BaseHead title={title} description={description} image={image} canonicalUrl={canonicalUrl} pageSchema={pageSchema} noIndex={noIndex} pageType={pageType} />
+		<BaseHead title={title} description={description} image={image} canonicalUrl={canonicalUrl} pageSchema={pageSchema} noIndex={noIndex} pageType={pageType} markdownUrl={markdownUrl} />
 	</head>
 	<body
 		class="site-body"

@@ -181,3 +181,8 @@ With 100+ APIs available, connect only the relevant tools needed for your tasks 
 SearchApi has the ability to link to any AI agent like Grok, Hermes, Claude, ChatGPT, and so on. 
 
 Check out the [docs](https://www.searchapi.io/?utm_source=dev&utm_medium=ambassador&utm_campaign=iamteri.tech) for further integrations you may likely want to try.
+
+
+## Related tutorial
+
+For another practical MCP workflow, see [how to scrape websites using Bright Data MCP and AI agents](/bright-data-mcp/), a walkthrough using LangChain, Claude, FastAPI, and Next.js.

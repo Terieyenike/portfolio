@@ -2,3 +2,5 @@
 .env
 /.astro
 workers/contact/.dev.vars
+.vercel
+.env.local

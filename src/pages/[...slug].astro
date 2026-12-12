@@ -46,6 +46,9 @@ const articleSchema = {
   "@type": "BlogPosting",
   "@id": `${articleUrl}#article`,
   headline: title,
+  url: articleUrl,
+  inLanguage: "en",
+  isAccessibleForFree: true,
   description,
   ...(coverImage ? { image: [new URL(coverImage.src, Astro.site!).href] } : {}),
   datePublished: pubDate.toISOString(),
@@ -64,6 +67,7 @@ const articleSchema = {
   canonicalUrl={canonicalUrl}
   pageSchema={articleSchema}
   pageType="article"
+  markdownUrl={new URL(`/articles/${post.slug}.md`, Astro.site!).href}
 >
   <div class="article-layout">
     <main class="article-main min-w-0">

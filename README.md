@@ -147,3 +147,69 @@ If you like this project, consider [buying me a coffee](https://www.buymeacoffee
 ---
 
 **Built with [Astro](https://astro.build) and ❤️ by Teri Eyenike**
+
+## Search discovery and syndication
+
+The sitemap (`/sitemap.xml`), RSS feed (`/rss.xml`), and AI reading guide
+(`/llms.txt`) are generated from the blog collection. Each article also exposes
+an alternate `/articles/<slug>.md` representation. On Vercel, Markdown responses
+are marked `noindex, follow` so the HTML article remains the search landing page.
+The Markdown guide is an optional convenience for readers and agents; it does
+not guarantee indexing, rankings, or AI citations.
+
+### Complete ownership verification
+
+1. Open [Google Search Console](https://search.google.com/search-console/) and add
+   the Domain property `iamteri.tech`. Add the exact DNS TXT value Google provides
+   at the authoritative DNS provider, then click Verify. Domain verification
+   covers both `www` and the root domain.
+2. Submit `https://www.iamteri.tech/sitemap.xml` in the Sitemaps report.
+3. Inspect `https://www.iamteri.tech/building-ai-product-discovery-engine-searchapi-mcp/`.
+   Run Test live URL, then Request indexing if eligible. Check the selected
+   canonical and indexing status later; a successful live test is not proof of indexing.
+4. Add the site in [Bing Webmaster Tools](https://www.bing.com/webmasters/),
+   import the verified Search Console property when offered, and submit the same
+   sitemap. Use URL Inspection to check the article.
+
+### Make cross-posting support the original
+
+For articles first published here, set every cross-post's canonical/original URL
+to the exact `https://www.iamteri.tech/<slug>/` address when the platform supports
+it. Add a visible "Originally published" link back to that article. When a
+publisher owns the original, preserve that publisher's canonical URL instead.
+A canonical hint and a backlink serve different purposes; neither guarantees
+Google's canonical selection or an increase in Ahrefs Domain Rating.
+
+Prioritize existing, relevant relationships: check author bios at publications
+where Teri already writes, project README author links, speaker profiles, and
+partner resource pages. Ask the SearchApi team to consider linking the tutorial
+from a relevant example or community resource page. Review each existing profile
+before making changes; do not mass-submit links or buy ranking links.
+
+### Measure results
+
+Record Search Console impressions, clicks, queries, indexed pages, and Google's
+selected canonical for the new article. Track referring domains and relevant
+editorial links in a backlink tool separately. Ahrefs DR measures backlink
+profile strength; code changes alone cannot produce a promised score increase.
+After each deployment verify that `/robots.txt`, `/sitemap.xml`, `/llms.txt`, the
+article HTML, and its Markdown representation return successfully. Confirm that
+Markdown responses include `X-Robots-Tag: noindex, follow` on the deployed host.
+
+References: [Google recrawl guidance](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl),
+[canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls),
+[Google AI search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide),
+[Ahrefs Domain Rating](https://help.ahrefs.com/en/articles/1409408-what-is-domain-rating-dr).
+
+### Search ownership files and IndexNow
+
+Keep `public/google9cb124532f1e1fdc.html` and `public/BingSiteAuth.xml` deployed:
+Google Search Console and Bing Webmaster Tools use them to verify ownership of
+`https://www.iamteri.tech/`. The Domain property still requires separate DNS
+verification; the URL-prefix property covers this site's canonical HTTPS host.
+
+After deploying new or changed content, run `npm run submit:indexnow` to notify
+participating search engines of the live sitemap's canonical URLs. The command
+checks the deployed verification file before submitting and reports receipt
+separately from indexing. Keep `public/indexnow-key.txt` available at its current
+URL. IndexNow does not submit articles to Google Search Console.
