@@ -8,7 +8,7 @@ import Author from "../components/Author.astro";
 import TableOfContent from "../components/widgets/TableOfContent.astro";
 import TLDR from "../components/widgets/TLDR.astro";
 import FAQ from "../components/widgets/FAQ.astro";
-import { slugify, calculateReadingTime } from "../utils";
+import { slugify, formatTag, calculateReadingTime } from "../utils";
 import { loadEnv } from "vite";
 
 const { GISCUS_REPO, GISCUS_REPO_ID, GISCUS_CATEGORY, GISCUS_CATEGORY_ID } =
@@ -93,7 +93,7 @@ const articleSchema = {
                     dark:hover:text-zinc-900 transition-all duration-300"
                       href={`/tags/${slugify(tag)}`}
                     >
-                      {tag}
+                      {formatTag(tag)}
                     </a>
                   ))
                 }

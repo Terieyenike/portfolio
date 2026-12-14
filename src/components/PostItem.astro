@@ -1,5 +1,5 @@
 ---
-import { slugify } from "../utils";
+import { slugify, formatTag } from "../utils";
 import FormattedDate from "./FormattedDate.astro";
 import type { CollectionEntry } from "astro:content";
 import { calculateReadingTime } from "../utils";
@@ -32,7 +32,7 @@ const readingTime = post.data.readingTime ?? calculateReadingTime(post.body);
         hover:text-white dark:hover:text-zinc-900"
         href={`/tags/${slugify(tag)}`}
       >
-        {tag}
+        {formatTag(tag)}
       </a>
     ))}
   </div>

@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
 import BaseLayout from '@src/layouts/BaseLayout.astro';
-import { slugify } from '@src/utils';
+import { slugify, formatTag } from '@src/utils';
 
 type BlogPost = CollectionEntry<'blog'>;
 interface Tag {
@@ -39,7 +39,7 @@ for (const post of allPosts) {
 		} else {
 			const _tag: Tag = {
 				value: tagValue,
-				label: tag,
+				label: formatTag(tag),
 				postCount: 1
 			};
 			mappedTags[tagValue] = _tag;
