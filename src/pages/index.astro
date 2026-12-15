@@ -63,7 +63,7 @@ const posts = (await getCollection("blog"))
     </section>}
 
     <section class="home-section" aria-labelledby="writing-title">
-      <header class="section-heading"><div><p class="site-kicker text-[var(--olive)]">03 / In progress</p><h2 id="writing-title">Notes from the work</h2></div><a class="button-text" href="/blog/">All writing <span aria-hidden="true">↗</span></a></header>
+      <header class="section-heading"><div><p class="site-kicker text-[var(--olive)]">03 / Latest writing</p><h2 id="writing-title">Notes from the work</h2></div><a class="button-text" href="/blog/">All writing <span aria-hidden="true">↗</span></a></header>
       <div class="grid gap-5 md:grid-cols-2">{posts.map((post: BlogPost) => <PostItem post={post} />)}</div>
     </section>
     <section class="home-contact site-grid-pattern" aria-labelledby="contact-title"><div><p class="site-kicker text-[var(--olive)]">Have a good problem?</p><h2 id="contact-title">Let’s make something useful.</h2></div><a class="button-primary" href="/contact/">Start a conversation <span aria-hidden="true">↗</span></a></section>
