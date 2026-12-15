@@ -4,6 +4,7 @@
 import "../../styles/global.css";
 import Favicon from "@src/assets/img/favicon.png";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../../consts";
+import { identity } from "../../data/site";
 
 interface Props {
   title: string;
@@ -47,7 +48,7 @@ const siteGraph = [
     "@id": personId,
     name: "Teri Eyenike",
     url: siteRoot,
-    image: imageUrl,
+    image: identity.portrait,
     jobTitle: "Software Engineer and Developer Advocate",
     description: SITE_DESCRIPTION,
     email: "developedbyteri@gmail.com",
@@ -62,8 +63,8 @@ const siteGraph = [
       "PostgreSQL",
     ],
     sameAs: [
-      "https://github.com/Terieyenike",
-      "https://www.linkedin.com/in/terieyenike",
+      identity.github,
+      identity.linkedin,
       "https://x.com/_terieyenike",
       "https://www.instagram.com/terieyenike",
       "https://www.youtube.com/@terieyenike",
