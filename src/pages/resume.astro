@@ -5,7 +5,7 @@ import { publications } from "../data/publications";
 import { getProjects } from "../data/projects";
 
 const projects = await getProjects();
-const featuredProjects = projects.filter((project) => project.featured);
+const featuredProjects = projects.slice(0, 3);
 ---
 
 <BaseLayout

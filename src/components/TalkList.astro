@@ -1,0 +1,22 @@
+---
+import type { Talk } from "../data/talks";
+interface Props { talks: Talk[] }
+const { talks } = Astro.props;
+---
+<div class="talk-list">
+  {talks.map((talk) => <article>
+    <p class="site-kicker text-[var(--olive)]">{talk.organization} · {talk.date}</p>
+    <h3>{talk.title}</h3>
+    <p class="talk-description">{talk.description}</p>
+    <a href={talk.url} target="_blank" rel="noopener noreferrer">{talk.linkLabel} <span aria-hidden="true">↗</span></a>
+  </article>)}
+</div>
+<style>
+  .talk-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  article { min-width: 0; padding: clamp(1.25rem, 3vw, 2rem); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  h3 { margin: 1rem 0; font-size: clamp(1.3rem, 2.5vw, 1.8rem); line-height: 1.2; }
+  .talk-description { color: var(--muted); line-height: 1.7; }
+  a { display: inline-flex; align-items: center; min-height: 44px; margin-top: .8rem; gap: .5rem; font-weight: 650; text-underline-offset: .25rem; }
+  a:hover { color: var(--olive); }
+  @media(max-width: 760px) { .talk-list { grid-template-columns: 1fr; } }
+</style>

@@ -26,4 +26,25 @@ const blog = defineCollection({
     }),
 });
 
-export const collections = { blog };
+const projects = defineCollection({
+  type: "data",
+  schema: z.object({
+    title: z.string().min(1),
+    description: z.string().min(1).nullable(),
+    outcome: z.string().min(1).nullable(),
+    year: z.number().int().min(1900).nullable(),
+    tags: z.array(z.string()),
+    order: z.number().int(),
+    status: z.enum(["draft", "published"]),
+    demoLink: z.string().url().optional(),
+    repositoryUrl: z.string().url().optional(),
+    serverRepositoryUrl: z.string().url().optional(),
+    todo: z.array(z.string().startsWith("TODO:")),
+  }).superRefine((project, ctx) => {
+    if (project.status === "published" && !project.description) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Published projects need a description." });
+    }
+  }),
+});
+
+export const collections = { blog, projects };

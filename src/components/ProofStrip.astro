@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+import { publishedProof } from "../data/proof";
+interface Props { kind: "logos" | "details" }
+const { kind } = Astro.props;
+const logos = publishedProof.filter((entry) => entry.kind === "logo");
+const details = publishedProof.filter((entry) => entry.kind !== "logo");
+---
+{kind === "logos" && logos.length > 0 && <section class="collaboration-strip" aria-labelledby="collaboration-title">
+  <h2 id="collaboration-title" class="site-kicker text-[var(--olive)]">Companies I’ve collaborated with</h2>
+  <ul class="collaboration-logos">
+    {logos.map((logo) => <li class:list={{"collaboration-bright-data": logo.label === "Bright Data", "collaboration-searchapi": !!logo.darkImage}}>
+      {typeof logo.image === "string" ? <img class:list={{"searchapi-light": !!logo.darkImage}} src={logo.image} alt={logo.label} width={logo.width} height={logo.height} loading="lazy" decoding="async" /> : <Image src={logo.image} alt={logo.label} width={logo.label === "Bright Data" ? 320 : 120} format="webp" loading="lazy" decoding="async" />}
+      {logo.darkImage && <img class="searchapi-dark" src={logo.darkImage} alt={logo.label} width={logo.width} height={logo.height} loading="lazy" decoding="async" />}
+    </li>)}
+  </ul>
+</section>}
+{kind === "details" && details.length > 0 && <section class="proof-details" aria-labelledby="proof-title">
+  <header><p class="site-kicker text-[var(--olive)]">02 / Elsewhere</p><h2 id="proof-title">Published work &amp; proof</h2></header>
+  <div class="proof-list">
+    {details.map((entry) => entry.kind === "publication" ? <a class="proof-row" href={entry.href} target="_blank" rel="noopener noreferrer"><span><strong>{entry.title}</strong><small>{entry.label}</small></span><span aria-hidden="true">↗</span></a> : entry.kind === "number" ? <p><strong>{entry.value}</strong> {entry.label} <a href={entry.source}>Source</a></p> : <figure><blockquote>{entry.quote}</blockquote><figcaption>{entry.author}, {entry.attribution} · <a href={entry.source}>Source</a></figcaption></figure>)}
+  </div>
+</section>}
+<style>
+  .collaboration-strip { display: grid; grid-template-columns: minmax(12rem, .45fr) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 3vw, 2.5rem); margin: 0 0 clamp(2rem, 5vw, 4rem); padding: 1.25rem 0; border-block: 1px solid var(--line); }
+  .collaboration-strip + .home-section { border-top: 0; }
+  .collaboration-strip h2 { margin: 0; }
+  .collaboration-logos { display: flex; justify-content: space-between; align-items: center; gap: clamp(.75rem, 2vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
+  .collaboration-logos li { display: grid; flex: 0 1 auto; min-width: 0; height: 3.5rem; place-items: center; }
+  .collaboration-logos li:first-child { width: 2.75rem; }
+  .collaboration-logos li:nth-child(2) { width: 3.4rem; }
+  .collaboration-logos .collaboration-bright-data { width: 10rem; }
+  .collaboration-logos .collaboration-searchapi { width: 9rem; }
+  .collaboration-logos img { display: block; width: auto; max-width: 100%; height: 2.75rem; object-fit: contain; background: transparent; }
+  .collaboration-logos li:first-child img { height: 2.75rem; }
+  .collaboration-logos li:nth-child(2) img { height: 3rem; }
+  .collaboration-logos .collaboration-bright-data img { height: 2.25rem; filter: brightness(.62) saturate(1.08); }
+  :global(.dark) .collaboration-logos .collaboration-bright-data img { filter: none; }
+  .collaboration-logos .collaboration-searchapi img { width: 100%; max-width: 9rem; height: 1.75rem; }
+  .collaboration-logos .searchapi-dark { display: none; }
+  :global(.dark) .collaboration-logos .searchapi-light { display: none; }
+  :global(.dark) .collaboration-logos .searchapi-dark { display: block; }
+
+.proof-details { padding: clamp(3.5rem, 8vw, 6.5rem) 0; border-top: 1px solid var(--line); }
+.proof-details h2 { margin: .5rem 0 2rem; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -.055em; }
+.proof-list { border-top: 1px solid var(--line); }
+.proof-row { display: flex; justify-content: space-between; gap: 1rem; padding: 1.2rem .25rem; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.proof-row:hover strong { color: var(--olive); }
+.proof-row strong, .proof-row small { display: block; }
+.proof-row small { margin-top: .35rem; color: var(--muted); }
+@media(max-width: 760px) { .collaboration-strip { grid-template-columns: 1fr; gap: .9rem; } }
+@media(max-width: 480px) { .collaboration-logos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem 1.5rem; } .collaboration-logos > li:nth-child(n) { width: auto; } }
+</style>

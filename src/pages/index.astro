@@ -8,11 +8,14 @@ import Teri from "@src/assets/img/teri.png";
 import { getProjects } from "../data/projects";
 import ProjectList from "../components/ProjectList.astro";
 import PostItem from "../components/PostItem.astro";
-import { publications } from "../data/publications";
+import ProofStrip from "../components/ProofStrip.astro";
+import TalkList from "../components/TalkList.astro";
+import { identity, inquiryDoors } from "../data/site";
+import { talks, speaking } from "../data/talks";
 
 type BlogPost = CollectionEntry<"blog">;
 const projects = await getProjects();
-const featuredProjects = projects.filter((project) => project.featured).slice(0, 3);
+const featuredProjects = projects.slice(0, 3);
 const posts = (await getCollection("blog"))
   .sort((a: BlogPost, b: BlogPost) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
@@ -23,48 +26,38 @@ const posts = (await getCollection("blog"))
     <section class="home-hero" aria-labelledby="home-title">
       <div class="home-copy">
         <p class="site-kicker text-[var(--olive)]">Software engineer · Developer advocate <span class="mx-2 text-[var(--muted)]">/</span> Nigeria</p>
-        <h1 id="home-title">I build useful software and make technology easier to use.</h1>
-        <p class="home-intro">Open to developer advocacy roles and collaboration.</p>
+        <h1 id="home-title">{identity.hero}</h1>
+        <p class="home-intro">{identity.availability}</p>
         <div class="home-actions">
-          <a class="button-primary" href="/projects/">Explore my work <span aria-hidden="true">↗</span></a>
-          <a class="button-text" href="/contact/">Hire or collaborate <span aria-hidden="true">→</span></a>
+          {inquiryDoors.map((door, index) => <a class={index === 0 ? "button-primary" : "button-text"} href={door.href}>{door.label} <span aria-hidden="true">↗</span></a>)}
+          <a class="home-services-link" href="/work-with-me/">Ways to work together →</a>
         </div>
       </div>
       <div class="home-portrait-wrap">
-        <div class="portrait-frame"><Image src={Teri} alt="Teri Eyenike on a boat in Ganvié, Benin Republic" width={520} loading="eager" class="home-portrait" /></div>
+        <div class="portrait-frame"><Image src={Teri} alt="Teri Eyenike on a boat in Ganvié, Benin Republic" width={520} widths={[280, 380, 520, 760]} sizes="(max-width: 760px) 80vw, 380px" loading="eager" class="home-portrait" /></div>
         <span class="portrait-index site-kicker">PERSONAL FIELD NOTES <b>№ 01</b></span>
         <span class="portrait-stamp" aria-hidden="true">TE<span>.</span></span>
       </div>
     </section>
 
-    <section class="collaboration-strip" aria-labelledby="collaboration-title">
-      <h2 id="collaboration-title" class="site-kicker text-[var(--olive)]">Companies I’ve collaborated with</h2>
-      <ul class="collaboration-logos">
-        <li><img src="/images/collaborations/appwrite.png" alt="Appwrite" width="300" height="300" loading="lazy" decoding="async" /></li>
-        <li><img src="/images/collaborations/cloudinary.png" alt="Cloudinary" width="590" height="520" loading="lazy" decoding="async" /></li>
-        <li class="collaboration-bright-data"><img src="/images/collaborations/bright-data.png" alt="Bright Data" width="1200" height="269" loading="lazy" decoding="async" /></li>
-        <li class="collaboration-searchapi">
-          <img class="searchapi-light" src="https://res.cloudinary.com/terieyenike/image/upload/v1796834433/SearchApi/searchapi_logo_black_h.png" alt="SearchApi" loading="lazy" decoding="async" />
-          <img class="searchapi-dark" src="https://res.cloudinary.com/terieyenike/image/upload/v1796895232/SearchApi/searchapi_logo_white_h.png" alt="SearchApi" loading="lazy" decoding="async" />
-        </li>
-      </ul>
-    </section>
+    <ProofStrip kind="logos" />
 
     <section class="home-section" aria-labelledby="work-title">
-      <header class="section-heading"><div><p class="site-kicker text-[var(--olive)]">01 / Things made</p><h2 id="work-title">Selected work</h2></div><a class="button-text" href="/projects/">All projects <span aria-hidden="true">↗</span></a></header>
+      <header class="section-heading"><div><p class="site-kicker text-[var(--olive)]">01 / Things made</p><h2 id="work-title">Projects</h2></div><a class="button-text" href="/projects/">All projects <span aria-hidden="true">↗</span></a></header>
       <ProjectList projects={featuredProjects} />
     </section>
 
-    {publications.length > 0 && <section class="home-section" aria-labelledby="published-title">
-      <header class="section-heading"><div><p class="site-kicker text-[var(--olive)]">02 / Elsewhere</p><h2 id="published-title">Published writing</h2></div></header>
-      <div class="publication-list">
-        {publications.slice(0, 3).map((work, index) => <a class="publication-row" href={work.url} target="_blank" rel="noopener noreferrer"><span class="publication-number">0{index + 1}</span><span><strong>{work.title}</strong><small>{work.publication || work.description}</small></span><span class="publication-arrow" aria-hidden="true">↗</span></a>)}
-      </div>
-    </section>}
+    <ProofStrip kind="details" />
 
     <section class="home-section" aria-labelledby="writing-title">
-      <header class="section-heading"><div><p class="site-kicker text-[var(--olive)]">03 / Latest writing</p><h2 id="writing-title">Notes from the work</h2></div><a class="button-text" href="/blog/">All writing <span aria-hidden="true">↗</span></a></header>
+      <header class="section-heading"><div><p class="site-kicker text-[var(--olive)]">03 / Field notes</p><h2 id="writing-title">Latest writing</h2></div><a class="button-text" href="/blog/">All writing <span aria-hidden="true">↗</span></a></header>
       <div class="grid gap-5 md:grid-cols-2">{posts.map((post: BlogPost) => <PostItem post={post} />)}</div>
+    </section>
+    <section class="home-section" aria-labelledby="speaking-title">
+      <header class="section-heading"><div><p class="site-kicker text-[var(--olive)]">04 / Knowledge shared</p><h2 id="speaking-title">{speaking.title}</h2></div><a class="button-text" href="/speaking/">Topics &amp; past talks <span aria-hidden="true">↗</span></a></header>
+      <p class="home-intro mb-8">{speaking.intro}</p>
+      <TalkList talks={talks.slice(0, 2)} />
+      <a class="button-text mt-6" href={speaking.bookingUrl}>Book a talk <span aria-hidden="true">↗</span></a>
     </section>
     <section class="home-contact site-grid-pattern" aria-labelledby="contact-title"><div><p class="site-kicker text-[var(--olive)]">Have a good problem?</p><h2 id="contact-title">Let’s make something useful.</h2></div><a class="button-primary" href="/contact/">Start a conversation <span aria-hidden="true">↗</span></a></section>
   </main>
@@ -77,6 +70,7 @@ const posts = (await getCollection("blog"))
   .home-copy h1 { max-width: 760px; margin: 1.4rem 0 1.5rem; font-size: clamp(3.2rem, 5.4vw, 5rem); line-height: 1.02; font-weight: 650; letter-spacing: -.065em; }
   .home-copy h1 em { color: var(--olive); font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
   .home-intro { max-width: 36rem; color: var(--muted); font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.75; }
+  .home-services-link { flex-basis: 100%; color: var(--muted); text-underline-offset: .25rem; font-size: .9rem; }
   .home-actions { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem; }
   .button-primary, .button-text { display: inline-flex; align-items: center; gap: .8rem; text-decoration: none; font-weight: 650; }
   .button-primary { padding: .95rem 1.2rem; background: var(--ink); color: var(--paper); }
@@ -94,39 +88,12 @@ const posts = (await getCollection("blog"))
   .portrait-stamp { position: absolute; right: -1.25rem; top: 1.6rem; display: grid; place-items: center; width: 3.8rem; height: 3.8rem; border: 1px solid var(--ink); border-radius: 50%; background: var(--paper); color: var(--ink); font-family: ui-monospace, monospace; font-weight: 800; }
   .portrait-stamp span { color: var(--olive); }
   .home-section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; border-top: 1px solid var(--line); }
-  .collaboration-strip { display: grid; grid-template-columns: minmax(12rem, .45fr) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 3vw, 2.5rem); margin: 0 0 clamp(2rem, 5vw, 4rem); padding: 1.25rem 0; border-block: 1px solid var(--line); }
-  .collaboration-strip + .home-section { border-top: 0; }
-  .collaboration-strip h2 { margin: 0; }
-  .collaboration-logos { display: flex; justify-content: space-between; align-items: center; gap: clamp(.75rem, 2vw, 1.5rem); margin: 0; padding: 0; list-style: none; }
-  .collaboration-logos li { display: grid; flex: 0 1 auto; min-width: 0; height: 3.5rem; place-items: center; }
-  .collaboration-logos li:first-child { width: 2.75rem; }
-  .collaboration-logos li:nth-child(2) { width: 3.4rem; }
-  .collaboration-logos .collaboration-bright-data { width: 10rem; }
-  .collaboration-logos .collaboration-searchapi { width: 9rem; }
-  .collaboration-logos img { display: block; width: auto; max-width: 100%; height: 2.75rem; object-fit: contain; background: transparent; }
-  .collaboration-logos li:first-child img { height: 2.75rem; }
-  .collaboration-logos li:nth-child(2) img { height: 3rem; }
-  .collaboration-logos .collaboration-bright-data img { height: 2.25rem; filter: brightness(.62) saturate(1.08); }
-  :global(.dark) .collaboration-logos .collaboration-bright-data img { filter: none; }
-  .collaboration-logos .collaboration-searchapi img { width: 100%; max-width: 9rem; height: 1.75rem; }
-  .collaboration-logos .searchapi-dark { display: none; }
-  :global(.dark) .collaboration-logos .searchapi-light { display: none; }
-  :global(.dark) .collaboration-logos .searchapi-dark { display: block; }
   .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2rem; }
   .section-heading > div { min-width: 0; }
   .section-heading > a { flex: 0 0 auto; white-space: nowrap; }
   .section-heading h2, .home-contact h2 { margin: .5rem 0 0; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -.055em; }
-  .publication-list { border-top: 1px solid var(--line); }
-  .publication-row { display: grid; grid-template-columns: 3.5rem 1fr auto; gap: 1rem; align-items: center; padding: 1.2rem .25rem; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
   .publication-row:hover strong, .publication-row:hover .publication-arrow { color: var(--olive); }
-  .publication-number { color: var(--muted); font: .75rem ui-monospace, monospace; }
-  .publication-row strong, .publication-row small { display: block; }
-  .publication-row strong { font-size: 1.08rem; }
-  .publication-row small { margin-top: .35rem; color: var(--muted); }
-  .publication-arrow { font-size: 1.25rem; }
   .home-contact { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin: 2rem 0 4rem; padding: clamp(2rem, 6vw, 4rem); border: 1px solid var(--line); background-size: 24px 24px; }
-  @media (max-width: 760px) { .home-hero { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 2rem; } .home-portrait-wrap { width: min(82%, 360px); } .collaboration-strip { grid-template-columns: 1fr; gap: .9rem; } .section-heading { align-items: flex-start; flex-direction: column; gap: .6rem; } .section-heading > a { align-self: flex-start; } .home-contact { align-items: flex-start; flex-direction: column; } }
-  @media (max-width: 480px) { .collaboration-logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.5rem; } .collaboration-logos > li:nth-child(n) { width: auto; } }
-  @media (max-width: 420px) { .collaboration-logos li { height: 3rem; } .collaboration-logos li:first-child img { height: 2.35rem; } .collaboration-logos li:nth-child(2) img { height: 2.6rem; } .collaboration-logos .collaboration-bright-data img { height: 1.9rem; } }
-  @media (max-width: 480px) { .home-copy h1 { font-size: clamp(2.7rem, 12vw, 3.5rem); } .home-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; } .home-actions .button-primary, .home-actions .button-text { width: 100%; min-height: 3.25rem; justify-content: space-between; padding: .9rem 1.1rem; } .home-actions .button-text { border: 1px solid var(--line); } .publication-row { grid-template-columns: 2rem minmax(0, 1fr) auto; gap: .65rem; } }
+  @media (max-width: 760px) { .home-hero { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 2rem; } .home-portrait-wrap { width: min(82%, 360px); } .section-heading { align-items: flex-start; flex-direction: column; gap: .6rem; } .section-heading > a { align-self: flex-start; } .home-contact { align-items: flex-start; flex-direction: column; } }
+  @media (max-width: 480px) { .home-copy h1 { font-size: clamp(2.7rem, 12vw, 3.5rem); } .home-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; } .home-actions .button-primary, .home-actions .button-text { width: 100%; min-height: 3.25rem; justify-content: space-between; padding: .9rem 1.1rem; } .home-actions .button-text { border: 1px solid var(--line); } }
 </style>

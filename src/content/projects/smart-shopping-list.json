@@ -1,0 +1,17 @@
+{
+  "title": "Smart Shopping List",
+  "description": "A smart shopping list app that helps users figure out what they need before they shop.",
+  "repositoryUrl": "https://github.com/the-collab-lab/tcl-49-smart-shopping-list",
+  "outcome": "Shipped with React and Firebase as part of The Collab Lab’s distributed, remote agile team.",
+  "tags": [
+    "Web app",
+    "Product development",
+    "Distributed teamwork"
+  ],
+  "order": 30,
+  "year": null,
+  "status": "published",
+  "todo": [
+    "TODO: Confirm project year and recency order."
+  ]
+}

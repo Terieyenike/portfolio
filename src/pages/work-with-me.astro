@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { services } from "../data/services";
+import { identity } from "../data/site";
+---
+<BaseLayout title="Work with me | Teri Eyenike" description="Technical writing, paid speaking, and developer advocacy or software engineering roles. Find the right way to work with Teri Eyenike.">
+  <main class="conversion-page mx-auto max-w-6xl px-4 sm:px-6">
+    <header class="conversion-hero"><p class="site-kicker text-[var(--olive)]">A useful next step</p><h1>Work with me</h1><p class="conversion-lede">{identity.hero} {identity.availability}</p><nav aria-label="Ways to work together" class="conversion-actions">{services.map((service) => <a href={`#${service.id}`}>{service.title} <span aria-hidden="true">↓</span></a>)}</nav></header>
+    {services.map((service) => <section id={service.id} class="conversion-section" aria-labelledby={`${service.id}-title`}>
+      <h2 id={`${service.id}-title`}>{service.title}</h2><p class="conversion-lede">{service.offer}</p>
+      {service.startingAt && <p class="site-kicker text-[var(--olive)]">Starting at {service.startingAt}</p>}
+      <div class="conversion-grid"><div><h3>Typical deliverables</h3><ul class="conversion-list">{service.deliverables.map((item) => <li>{item}</li>)}</ul></div><div><h3>How we can work together</h3><ol class="conversion-list">{service.process.map((step) => <li>{step}</li>)}</ol></div></div>
+      <div class="conversion-actions"><a class="conversion-button" href={`/contact/?intent=${service.id}`}>{service.cta} <span aria-hidden="true">↗</span></a>{service.id === "speaking" && <a href="/speaking/">Topics &amp; past talks →</a>}{service.id === "writing" && <a href="/blog/">Read my writing →</a>}{service.id === "hiring" && <a href="/resume/">View résumé →</a>}</div>
+    </section>)}
+  </main>
+</BaseLayout>

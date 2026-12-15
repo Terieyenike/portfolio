@@ -7,7 +7,7 @@ const { projects } = Astro.props
 <div class="project-grid">
   {projects.map((project: Project, index: number) => (
     <article class="project-card">
-      <div class="project-topline"><span class="project-number">0{index + 1} / SELECTED WORK</span><span aria-hidden="true">↗</span></div>
+      <div class="project-topline"><span class="project-number">0{index + 1} / {project.year || "PROJECT"}</span><span aria-hidden="true">↗</span></div>
       <div class="project-tags">{(project.tags || []).map((tag) => <span>{tag}</span>)}</div>
       <h3>{project.name}</h3>
       <p class="project-description">{project.description}</p>
@@ -28,7 +28,7 @@ const { projects } = Astro.props
   .project-topline { display: flex; justify-content: space-between; color: var(--muted); font: .68rem ui-monospace, monospace; letter-spacing: .08em; }
   .project-topline > span:last-child { color: var(--olive); font-size: 1.1rem; }
   .project-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 2.3rem; }
-  .project-tags span { padding: .25rem .45rem; background: color-mix(in srgb, var(--acid) 45%, var(--surface)); color: var(--ink); font: .68rem ui-monospace, monospace; }
+  .project-tags span { padding: .25rem .45rem; background: var(--acid); color: #171b16; font: .68rem ui-monospace, monospace; }
   .project-card h3 { margin: .8rem 0 .45rem; font-size: 1.3rem; letter-spacing: -.035em; }
   .project-description { margin: 0; color: var(--muted); line-height: 1.6; font-size: .9rem; }
   .project-outcome { display: grid; gap: .2rem; margin: .9rem 0 0; padding-left: .7rem; border-left: 2px solid var(--olive); color: var(--muted); font-size: .82rem; }

@@ -1,0 +1,115 @@
+---
+import { intents, contactCopy } from "../data/contact";
+import { identity } from "../data/site";
+---
+<div class="contact-panel">
+  <p class="field-hint">This form prepares a draft in your email app. You’ll review and send it there.</p>
+  <form id="inquiry-form" data-email={identity.email}>
+    <fieldset id="inquiry-fields" class="inquiry-fields" disabled>
+    <label for="intent">What brings you here?</label>
+    <select id="intent" name="intent" required aria-describedby="intent-help">
+      <option value="">Choose a reason</option>
+      {intents.map((intent) => <option value={intent.value}>{intent.label}</option>)}
+    </select>
+    <p id="intent-help" class="field-hint">Choose the closest fit so I can understand your inquiry.</p>
+    <div class="contact-fields">
+      <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required minlength="2" maxlength="100" /></div>
+      <div><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" /></div>
+    </div>
+    {intents.filter((intent) => intent.fields.length).map((intent) => <fieldset data-intent={intent.value}>
+      <legend>{intent.label} — a little context</legend>
+      <div class="contact-fields">{intent.fields.map((field) => <div><label for={field.name}>{field.label}</label><input id={field.name} name={field.name} type={field.type} maxlength={field.type === "text" || field.type === "url" ? field.maxLength || 200 : undefined} min={field.type === "number" ? 1 : undefined} max={field.type === "number" ? 10000000 : undefined} step={field.type === "number" ? 1 : undefined} data-required={String(!!field.required)} /></div>)}</div>
+    </fieldset>)}
+    <label for="message">{contactCopy.messageLabel}</label>
+    <p id="message-help" class="field-hint">{contactCopy.messageHint}</p>
+    <textarea id="message" name="message" rows="7" required minlength="20" maxlength="5000" aria-describedby="message-help"></textarea>
+    <div class="honeypot" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="_gotcha" tabindex="-1" autocomplete="off" /></div>
+    <p class="field-hint">I’ll use these details to respond to your inquiry. Please don’t include passwords or sensitive information.</p>
+    <button class="conversion-button email-draft-button" type="submit" hidden>{contactCopy.send}</button>
+    </fieldset>
+    <noscript><p class="field-hint">You can email me directly using the link below.</p></noscript>
+  </form>
+  <section id="submission-success" hidden tabindex="-1" aria-labelledby="success-title" role="status">
+    <h2 id="success-title">{contactCopy.successTitle}</h2><p>{contactCopy.successMessage}</p><a id="open-email" href={`mailto:${identity.email}`}>Open email draft again →</a><details><summary>Email app didn’t open?</summary><p>Copy your draft below and email it to {identity.email}.</p><pre id="email-draft"></pre></details>
+  </section>
+  <p class="email-fallback">Prefer email? <a href={`mailto:${identity.email}`}>{identity.email}</a></p>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#inquiry-form");
+  const intent = document.querySelector<HTMLSelectElement>("#intent");
+  const success = document.querySelector<HTMLElement>("#submission-success");
+  const emailLink = document.querySelector<HTMLAnchorElement>("#open-email");
+  const draft = document.querySelector<HTMLElement>("#email-draft");
+  if (form && intent && success && emailLink && draft) {
+    const fields = form.querySelector<HTMLFieldSetElement>("#inquiry-fields");
+    if (fields) fields.disabled = false;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (button) button.hidden = false;
+    const syncIntent = () => {
+      form.querySelectorAll<HTMLFieldSetElement>("fieldset[data-intent]").forEach((fieldset) => {
+        const active = fieldset.dataset.intent === intent.value;
+        fieldset.hidden = !active;
+        fieldset.disabled = !active;
+        fieldset.querySelectorAll<HTMLInputElement>("input[data-required]").forEach((input) => {
+          input.required = active && input.dataset.required === "true";
+        });
+      });
+      success.hidden = true;
+    };
+    const requested = new URLSearchParams(window.location.search).get("intent");
+    if (requested && Array.from(intent.options).some((option) => option.value === requested)) intent.value = requested;
+    syncIntent();
+    intent.addEventListener("change", syncIntent);
+    window.addEventListener("pageshow", syncIntent);
+    form.addEventListener("input", () => { success.hidden = true; });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      // This honeypot prevents automated draft generation; no backend receives data.
+      const values = new FormData(form);
+      if (values.get("_gotcha")) return;
+      const subject = `${intent.selectedOptions[0].text} — portfolio inquiry`;
+      const lines: string[] = [];
+      for (const control of Array.from(form.elements)) {
+        if (!(control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement)) continue;
+        if (control.disabled || !control.value.trim() || control.name === "_gotcha" || control.closest("fieldset[disabled]")) continue;
+        const label = control.labels?.[0]?.textContent?.trim() || control.name;
+        lines.push(`${label}: ${control.value.trim()}`);
+      }
+      const body = lines.join("\n\n");
+      const href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      emailLink.href = href;
+      draft.textContent = `Subject: ${subject}\n\n${body}`;
+      success.hidden = false;
+      success.focus();
+      window.location.href = href;
+    });
+  }
+</script>
+<style>
+  .contact-panel { padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid var(--line); background: var(--surface); }
+  label, legend { display: block; margin-bottom: .5rem; font-weight: 650; }
+  input, select, textarea { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 48px; padding: .75rem; border: 1px solid var(--line); border-radius: 0; color: var(--ink); background: var(--paper); font: inherit; }
+  textarea { resize: vertical; }
+  .contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-block: 1.5rem; }
+  fieldset { margin-block: 2rem; padding: 1.25rem; border: 1px solid var(--line); min-width: 0; }
+  fieldset[hidden] { display: none; }
+  .inquiry-fields { border: 0; padding: 0; margin: 0; }
+  fieldset .contact-fields { margin: 0; }
+  legend { padding-inline: .4rem; }
+  .field-hint, .email-fallback, .form-notice { margin-block: .65rem; color: var(--muted); font-size: .9rem; }
+  .email-fallback { margin-top: 1.5rem; overflow-wrap: anywhere; }
+  .email-fallback a { text-underline-offset: .25rem; }
+  button { margin-top: 1rem; min-height: 48px; font-weight: 650; }
+  button:disabled { cursor: not-allowed; opacity: .65; }
+  .honeypot { display: none; }
+  #email-draft { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; padding: 1rem; border: 1px solid var(--line); }
+  #submission-success { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+  summary { cursor: pointer; padding-block: .75rem; text-decoration: underline; text-underline-offset: .25rem; }
+  button[hidden] { display: none; }
+  #submission-success h2 { font-size: 1.75rem; margin-bottom: 1rem; }
+  #submission-success a { display: inline-block; margin-top: 1rem; text-underline-offset: .25rem; }
+  @media(max-width: 600px) { .contact-fields { grid-template-columns: 1fr; } fieldset { padding: 1rem; } }
+</style>

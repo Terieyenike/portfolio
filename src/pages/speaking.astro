@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import TalkList from "../components/TalkList.astro";
+import { talks, topics, formats, speaking } from "../data/talks";
+const availableFormats = formats.filter((format) => format.title && format.description);
+---
+<BaseLayout title="Speaking | Teri Eyenike" description={speaking.intro}>
+  <main class="conversion-page mx-auto max-w-6xl px-4 sm:px-6">
+    <header class="conversion-hero">
+      <p class="site-kicker text-[var(--olive)]">Knowledge shared / Speaking</p>
+      <h1>{speaking.title}</h1>
+      <p class="conversion-lede">{speaking.intro}</p>
+      <div class="conversion-actions"><a class="conversion-button" href={speaking.bookingUrl}>Book a talk <span aria-hidden="true">↗</span></a><a href={speaking.mediaKitUrl}>View media kit <span aria-hidden="true">→</span></a></div>
+    </header>
+    <section class="conversion-section" aria-labelledby="topics-title">
+      <h2 id="topics-title">Topics</h2><p class="conversion-lede">{speaking.topicsIntro}</p>
+      <div class="conversion-grid">{topics.filter((topic) => topic.title && topic.description).map((topic) => <article class="conversion-card"><h3>{topic.title}</h3><p>{topic.description}</p></article>)}</div>
+    </section>
+    <section class="conversion-section" aria-labelledby="past-talks-title"><h2 id="past-talks-title">Past talks</h2><TalkList talks={talks} /></section>
+    <section class="conversion-section" aria-labelledby="formats-title"><h2 id="formats-title">Formats</h2>
+      {availableFormats.length ? <ul>{availableFormats.map((format) => <li><strong>{format.title}</strong>: {format.description}</li>)}</ul> : <p class="conversion-lede">{speaking.formatsFallback}</p>}
+      <div class="conversion-actions"><a class="conversion-button" href={speaking.bookingUrl}>Discuss your event <span aria-hidden="true">↗</span></a><a href={speaking.mediaKitUrl}>Bio &amp; speaker photos <span aria-hidden="true">→</span></a></div>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,12 +1,7 @@
 ---
 import HeaderLink from "./HeaderLink.astro";
 
-const menu = [
-  { link: "/projects/", label: "Work" },
-  { link: "/blog/", label: "Writing" },
-  { link: "/about/", label: "About" },
-  { link: "/resume/", label: "Résumé" },
-];
+import { navigation as menu } from "../../data/site";
 ---
 
 <header id="site-header" class="site-header sticky top-0 z-[999] border-b">
@@ -88,7 +83,8 @@ const menu = [
 </style>
 
 <script is:inline>
-  const savedTheme = window.localStorage.getItem("theme");
+  let savedTheme = null;
+  try { savedTheme = window.localStorage.getItem("theme"); } catch { /* Theme still works when storage is unavailable. */ }
   const theme = savedTheme === "dark" || savedTheme === "light"
     ? savedTheme
     : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -102,7 +98,7 @@ const menu = [
   updateThemeLabel();
   themeToggle?.addEventListener("click", () => {
     const dark = document.documentElement.classList.toggle("dark");
-    window.localStorage.setItem("theme", dark ? "dark" : "light");
+    try { window.localStorage.setItem("theme", dark ? "dark" : "light"); } catch { /* Keep the current session usable. */ }
     document.querySelector("iframe.giscus-frame")?.contentWindow?.postMessage(
       { giscus: { setConfig: { theme: dark ? "dark_dimmed" : "light" } } },
       "https://giscus.app"

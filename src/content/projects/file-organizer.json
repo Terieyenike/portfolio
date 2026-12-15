@@ -1,0 +1,18 @@
+{
+  "title": "File Organizer",
+  "description": "A Python command-line tool that organizes files into folders by extension.",
+  "demoLink": "https://pypi.org/project/py-file-organizer/",
+  "repositoryUrl": "https://github.com/Terieyenike/py-file-organizer",
+  "outcome": "Packaged and published on PyPI.",
+  "tags": [
+    "Python",
+    "CLI",
+    "Automation"
+  ],
+  "order": 50,
+  "year": null,
+  "status": "published",
+  "todo": [
+    "TODO: Confirm project year and recency order."
+  ]
+}
