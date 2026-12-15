@@ -312,6 +312,7 @@ function json(value, status = 200, origin = null) {
 
 function cleanText(value, max) {
   if (typeof value !== "string") return "";
+  // eslint-disable-next-line no-control-regex -- Strip control characters from incoming text.
   const cleaned = value.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim();
   return [...cleaned].slice(0, max).join("");
 }
@@ -319,7 +320,7 @@ function cleanText(value, max) {
 function cleanEmail(value) {
   if (typeof value !== "string" || value.length > 254) return "";
   const email = value.trim();
-  if (!/^[^\s<>(),;:\\"\[\]]+@[^\s<>(),;:\\"\[\]]+\.[^\s<>(),;:\\"\[\]]{2,}$/.test(email)) return "";
+  if (!/^[^\s<>(),;:\\"[\]]+@[^\s<>(),;:\\"[\]]+\.[^\s<>(),;:\\"[\]]{2,}$/.test(email)) return "";
   return email;
 }
 

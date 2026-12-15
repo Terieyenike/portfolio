@@ -33,6 +33,8 @@ const showBackToTop = Astro.url.pathname !== '/contact/';
         <script type='text/partytown' is:inline define:vars={{ GTAG_MEASUREMENT_ID }}>
           window.dataLayer = window.dataLayer || [];
           function gtag() {
+            // Google Analytics expects an arguments object in the data layer.
+            // eslint-disable-next-line prefer-rest-params
             dataLayer.push(arguments);
           }
           gtag('js', new Date());

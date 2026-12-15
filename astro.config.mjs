@@ -1,14 +1,17 @@
 import { defineConfig } from 'astro/config';
+import { loadEnv } from 'vite';
 import mdx from '@astrojs/mdx';
 import tailwind from "@astrojs/tailwind";
 import { autoNewTabExternalLinks } from './src/autoNewTabExternalLinks';
 
 import partytown from "@astrojs/partytown";
 
+const { GTAG_MEASUREMENT_ID } = loadEnv(process.env.NODE_ENV || "production", process.cwd(), "");
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://www.iamteri.tech',
-  integrations: [mdx(), tailwind(), partytown()],
+  integrations: [mdx(), tailwind(), ...(GTAG_MEASUREMENT_ID ? [partytown()] : [])],
   vite: {
     plugins: [{
       name: 'ignore-devtools-version-probe',

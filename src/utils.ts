@@ -2,7 +2,7 @@ export const slugify = (input: string) => {
     if (!input) return '';
 
     // make lower case and trim
-    var slug = input.toLowerCase().trim();
+    let slug = input.toLowerCase().trim();
 
     // remove accents from charaters
     slug = slug.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -17,7 +17,7 @@ export const slugify = (input: string) => {
 };
 
 export const unslugify = (slug: string) =>
-    slug.replace(/\-/g, ' ').replace(/\w\S*/g, (text) => text.charAt(0).toUpperCase() + text.slice(1).toLowerCase());
+    slug.replace(/-/g, ' ').replace(/\w\S*/g, (text) => text.charAt(0).toUpperCase() + text.slice(1).toLowerCase());
 
 export const formatTag = (tag: string) => {
     const labels: Record<string, string> = {
