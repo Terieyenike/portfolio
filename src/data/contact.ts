@@ -51,5 +51,8 @@ export const contactCopy = {
   cleared: "Your details have been cleared. You can start a new inquiry.",
   resetHint: "After sending your email, clear your details below. This page cannot detect whether you sent it.",
   budgetHint: "Choose a currency and enter an amount or range. Leave amounts empty if the budget is still to be discussed.",
+  budgetMinimumExample: "e.g. 500",
+  budgetMaximumExample: "e.g. 1,500",
+  budgetAmountError: "Enter a positive amount or zero, with up to two decimal places (for example, 1,500 or 1500.50).",
   budgetError: "The maximum budget must be at least the minimum budget.",
 };

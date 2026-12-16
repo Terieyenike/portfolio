@@ -21,8 +21,8 @@ import { identity } from "../data/site";
       <div class="contact-fields">{intent.fields.map((field) => field.type === "budget" ? <fieldset class="budget-fields" data-budget={field.name}>
         <legend>{field.label}</legend>
         <div class="budget-grid">
-          <div><label for={`${field.name}Min`}>Minimum</label><input id={`${field.name}Min`} name={`${field.name}Min`} type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" aria-describedby={`${field.name}Help`} /></div>
-          <div><label for={`${field.name}Max`}>Maximum</label><input id={`${field.name}Max`} name={`${field.name}Max`} type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" aria-describedby={`${field.name}Help`} /></div>
+          <div><label for={`${field.name}Min`}>Minimum</label><input id={`${field.name}Min`} name={`${field.name}Min`} type="text" inputmode="decimal" maxlength="20" placeholder={contactCopy.budgetMinimumExample} aria-describedby={`${field.name}Help`} /></div>
+          <div><label for={`${field.name}Max`}>Maximum</label><input id={`${field.name}Max`} name={`${field.name}Max`} type="text" inputmode="decimal" maxlength="20" placeholder={contactCopy.budgetMaximumExample} aria-describedby={`${field.name}Help`} /></div>
           <div><label for={`${field.name}Currency`}>Currency</label><select id={`${field.name}Currency`} name={`${field.name}Currency`}>{currencies.map((currency) => <option value={currency.code}>{currency.label}</option>)}</select></div>
         </div>
         <p id={`${field.name}Help`} class="field-hint">{contactCopy.budgetHint}</p>
@@ -47,7 +47,7 @@ import { identity } from "../data/site";
 </div>
 
 <script>
-  import { prepareInquiry } from "../utils/inquiry";
+  import { prepareInquiry, parseBudgetAmount } from "../utils/inquiry";
   import { contactCopy } from "../data/contact";
   const form = document.querySelector<HTMLFormElement>("#inquiry-form");
   const intent = document.querySelector<HTMLSelectElement>("#intent");
@@ -79,7 +79,12 @@ import { identity } from "../data/site";
       form.querySelectorAll<HTMLFieldSetElement>("[data-budget]").forEach((group) => {
         const min = group.querySelector<HTMLInputElement>('input[name$="Min"]');
         const max = group.querySelector<HTMLInputElement>('input[name$="Max"]');
-        if (min && max) max.setCustomValidity(min.value && max.value && Number(max.value) < Number(min.value) ? contactCopy.budgetError : "");
+        if (!min || !max) return;
+        const minimum = parseBudgetAmount(min.value);
+        const maximum = parseBudgetAmount(max.value);
+        min.setCustomValidity(Number.isNaN(minimum) ? contactCopy.budgetAmountError : "");
+        max.setCustomValidity(Number.isNaN(maximum) ? contactCopy.budgetAmountError
+          : minimum !== null && maximum !== null && maximum < minimum ? contactCopy.budgetError : "");
       });
     };
     form.addEventListener("input", () => { success.hidden = true; validateBudgets(); });
