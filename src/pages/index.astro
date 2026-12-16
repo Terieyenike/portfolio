@@ -29,7 +29,7 @@ const posts = (await getCollection("blog"))
         <h1 id="home-title">{identity.hero}</h1>
         <p class="home-intro">{identity.availability}</p>
         <div class="home-actions">
-          {inquiryDoors.map((door, index) => <a class={index === 0 ? "button-primary" : "button-text"} href={door.href}>{door.label} <span aria-hidden="true">↗</span></a>)}
+          <div class="home-door-grid">{inquiryDoors.map((door, index) => <a class={index === 0 ? "button-primary" : "button-text"} href={door.href}><span>{door.label}</span> <span aria-hidden="true">↗</span></a>)}</div>
           <a class="home-services-link" href="/work-with-me/">Ways to work together →</a>
         </div>
       </div>
@@ -70,8 +70,14 @@ const posts = (await getCollection("blog"))
   .home-copy h1 { max-width: 760px; margin: 1.4rem 0 1.5rem; font-size: clamp(3.2rem, 5.4vw, 5rem); line-height: 1.02; font-weight: 650; letter-spacing: -.065em; }
   .home-copy h1 em { color: var(--olive); font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
   .home-intro { max-width: 36rem; color: var(--muted); font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.75; }
-  .home-services-link { flex-basis: 100%; color: var(--muted); text-underline-offset: .25rem; font-size: .9rem; }
-  .home-actions { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem; }
+  .home-copy { container-type: inline-size; }
+  .home-door-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: .75rem; width: 100%; }
+  .home-door-grid a { min-width: 0; min-height: 3.25rem; justify-content: space-between; padding: .85rem 1rem; font-size: .95rem; }
+  .home-door-grid .button-text { border: 1px solid var(--line); }
+  .home-door-grid a > span:last-child { flex-shrink: 0; }
+  @container (min-width: 34rem) { .home-door-grid { grid-template-columns: auto auto minmax(0,1fr); } }
+  .home-services-link { display: inline-block; color: var(--muted); text-underline-offset: .25rem; font-size: .9rem; }
+  .home-actions { display: grid; gap: 1rem; margin-top: 2rem; }
   .button-primary, .button-text { display: inline-flex; align-items: center; gap: .8rem; text-decoration: none; font-weight: 650; }
   .button-primary { padding: .95rem 1.2rem; background: var(--ink); color: var(--paper); }
   .button-primary:hover { background: var(--acid); color: #171b16; }
@@ -92,8 +98,8 @@ const posts = (await getCollection("blog"))
   .section-heading > div { min-width: 0; }
   .section-heading > a { flex: 0 0 auto; white-space: nowrap; }
   .section-heading h2, .home-contact h2 { margin: .5rem 0 0; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -.055em; }
-  .publication-row:hover strong, .publication-row:hover .publication-arrow { color: var(--olive); }
+  .home-contact > * { min-width: 0; }
   .home-contact { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin: 2rem 0 4rem; padding: clamp(2rem, 6vw, 4rem); border: 1px solid var(--line); background-size: 24px 24px; }
   @media (max-width: 760px) { .home-hero { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 2rem; } .home-portrait-wrap { width: min(82%, 360px); } .section-heading { align-items: flex-start; flex-direction: column; gap: .6rem; } .section-heading > a { align-self: flex-start; } .home-contact { align-items: flex-start; flex-direction: column; } }
-  @media (max-width: 480px) { .home-copy h1 { font-size: clamp(2.7rem, 12vw, 3.5rem); } .home-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; } .home-actions .button-primary, .home-actions .button-text { width: 100%; min-height: 3.25rem; justify-content: space-between; padding: .9rem 1.1rem; } .home-actions .button-text { border: 1px solid var(--line); } }
+  @media (max-width: 480px) { .home-copy h1 { font-size: clamp(2.7rem, 12vw, 3.5rem); } }
 </style>

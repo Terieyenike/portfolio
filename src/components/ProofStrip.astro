@@ -45,6 +45,8 @@ const details = publishedProof.filter((entry) => entry.kind !== "logo");
 .proof-details h2 { margin: .5rem 0 2rem; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -.055em; }
 .proof-list { border-top: 1px solid var(--line); }
 .proof-row { display: flex; justify-content: space-between; gap: 1rem; padding: 1.2rem .25rem; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.proof-row > span:first-child { min-width: 0; }
+.proof-row > span:last-child { flex-shrink: 0; }
 .proof-row:hover strong { color: var(--olive); }
 .proof-row strong, .proof-row small { display: block; }
 .proof-row small { margin-top: .35rem; color: var(--muted); }

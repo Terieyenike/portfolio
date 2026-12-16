@@ -136,13 +136,14 @@ table {
 .conversion-hero h1 { margin: 1rem 0 1.5rem; font-size: clamp(2.6rem, 7vw, 5rem); line-height: 1.05; }
 .conversion-lede { max-width: 65ch; color: var(--muted); font-size: 1.1rem; line-height: 1.8; }
 .conversion-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; margin-top: 1.75rem; }
-.conversion-actions a { display: inline-flex; align-items: center; min-height: 44px; gap: .6rem; font-weight: 650; text-underline-offset: .25rem; }
+.conversion-actions a { max-width: 100%; overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 44px; gap: .6rem; font-weight: 650; text-underline-offset: .25rem; }
 .conversion-button { padding: .85rem 1.15rem; background: var(--ink); color: var(--paper); text-decoration: none; }
 .conversion-button:hover { background: var(--acid); color: #171b16; }
 .conversion-section { padding-block: clamp(2.5rem, 6vw, 5rem); border-top: 1px solid var(--line); }
 .conversion-section h2 { margin-bottom: 1.5rem; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.1; }
 .conversion-section h3 { font-size: 1.3rem; margin-bottom: .75rem; }
 .conversion-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.conversion-grid > * { min-width: 0; }
 .conversion-card { border: 1px solid var(--line); padding: 1.5rem; }
 .conversion-card p, .conversion-list { color: var(--muted); }
 .conversion-list { padding-left: 1.25rem; display: grid; gap: .65rem; }
