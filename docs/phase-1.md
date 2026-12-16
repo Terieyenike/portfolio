@@ -25,6 +25,15 @@ system fonts, and layouts are retained. No deployment is included in this phase.
 Per the owner's decision, no form service is connected. JavaScript on `/contact/`
 shows the selected intent's fields, validates input, and prepares a `mailto:` draft.
 The visitor reviews and sends it in their email app. The page never claims delivery.
+Audience size uses selectable ranges. Writing and speaking budgets have optional
+minimum/maximum amounts and a currency selector (USD by default). The email and
+plain-text draft both include formatted amounts plus the currency code, or
+"To be discussed" when amounts are empty. Reversed ranges are rejected.
+
+The page cannot observe sending or delivery in an external email app, so it retains
+the input until the visitor selects "I’ve sent it — clear my details". This clears
+all input, the draft text, and the prepared mailto link, then focuses the intent
+selector. Nothing is stored by the site.
 A plain-text draft and direct email link cover mail handlers that do not open or
 truncate long URLs. Without JavaScript, only direct email is available; form controls
 are disabled so their contents cannot be submitted to the static host.

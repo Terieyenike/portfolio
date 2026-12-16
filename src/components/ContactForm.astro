@@ -1,5 +1,5 @@
 ---
-import { intents, contactCopy } from "../data/contact";
+import { intents, currencies, contactCopy } from "../data/contact";
 import { identity } from "../data/site";
 ---
 <div class="contact-panel">
@@ -18,7 +18,15 @@ import { identity } from "../data/site";
     </div>
     {intents.filter((intent) => intent.fields.length).map((intent) => <fieldset data-intent={intent.value}>
       <legend>{intent.label} — a little context</legend>
-      <div class="contact-fields">{intent.fields.map((field) => <div><label for={field.name}>{field.label}</label><input id={field.name} name={field.name} type={field.type} maxlength={field.type === "text" || field.type === "url" ? field.maxLength || 200 : undefined} min={field.type === "number" ? 1 : undefined} max={field.type === "number" ? 10000000 : undefined} step={field.type === "number" ? 1 : undefined} data-required={String(!!field.required)} /></div>)}</div>
+      <div class="contact-fields">{intent.fields.map((field) => field.type === "budget" ? <fieldset class="budget-fields" data-budget={field.name}>
+        <legend>{field.label}</legend>
+        <div class="budget-grid">
+          <div><label for={`${field.name}Min`}>Minimum</label><input id={`${field.name}Min`} name={`${field.name}Min`} type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" aria-describedby={`${field.name}Help`} /></div>
+          <div><label for={`${field.name}Max`}>Maximum</label><input id={`${field.name}Max`} name={`${field.name}Max`} type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" aria-describedby={`${field.name}Help`} /></div>
+          <div><label for={`${field.name}Currency`}>Currency</label><select id={`${field.name}Currency`} name={`${field.name}Currency`}>{currencies.map((currency) => <option value={currency.code}>{currency.label}</option>)}</select></div>
+        </div>
+        <p id={`${field.name}Help`} class="field-hint">{contactCopy.budgetHint}</p>
+      </fieldset> : <div><label for={field.name}>{field.label}</label>{field.type === "select" ? <select id={field.name} name={field.name} data-required={String(!!field.required)}>{field.options?.map((option) => <option value={option}>{option}</option>)}</select> : <input id={field.name} name={field.name} type={field.type} maxlength={field.type === "text" || field.type === "url" ? field.maxLength || 200 : undefined} min={field.type === "number" ? 1 : undefined} max={field.type === "number" ? 10000000 : undefined} step={field.type === "number" ? 1 : undefined} data-required={String(!!field.required)} />}</div>)}</div>
     </fieldset>)}
     <label for="message">{contactCopy.messageLabel}</label>
     <p id="message-help" class="field-hint">{contactCopy.messageHint}</p>
@@ -31,11 +39,16 @@ import { identity } from "../data/site";
   </form>
   <section id="submission-success" hidden tabindex="-1" aria-labelledby="success-title" role="status">
     <h2 id="success-title">{contactCopy.successTitle}</h2><p>{contactCopy.successMessage}</p><a id="open-email" href={`mailto:${identity.email}`}>Open email draft again →</a><details><summary>Email app didn’t open?</summary><p>Copy your draft below and email it to {identity.email}.</p><pre id="email-draft"></pre></details>
+    <p class="field-hint">{contactCopy.resetHint}</p>
+    <button id="clear-inquiry" type="button" class="clear-inquiry">{contactCopy.clear}</button>
   </section>
+  <p id="reset-status" role="status" class="field-hint"></p>
   <p class="email-fallback">Prefer email? <a href={`mailto:${identity.email}`}>{identity.email}</a></p>
 </div>
 
 <script>
+  import { prepareInquiry } from "../utils/inquiry";
+  import { contactCopy } from "../data/contact";
   const form = document.querySelector<HTMLFormElement>("#inquiry-form");
   const intent = document.querySelector<HTMLSelectElement>("#intent");
   const success = document.querySelector<HTMLElement>("#submission-success");
@@ -51,7 +64,7 @@ import { identity } from "../data/site";
         const active = fieldset.dataset.intent === intent.value;
         fieldset.hidden = !active;
         fieldset.disabled = !active;
-        fieldset.querySelectorAll<HTMLInputElement>("input[data-required]").forEach((input) => {
+        fieldset.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-required]").forEach((input) => {
           input.required = active && input.dataset.required === "true";
         });
       });
@@ -62,23 +75,39 @@ import { identity } from "../data/site";
     syncIntent();
     intent.addEventListener("change", syncIntent);
     window.addEventListener("pageshow", syncIntent);
-    form.addEventListener("input", () => { success.hidden = true; });
+    const validateBudgets = () => {
+      form.querySelectorAll<HTMLFieldSetElement>("[data-budget]").forEach((group) => {
+        const min = group.querySelector<HTMLInputElement>('input[name$="Min"]');
+        const max = group.querySelector<HTMLInputElement>('input[name$="Max"]');
+        if (min && max) max.setCustomValidity(min.value && max.value && Number(max.value) < Number(min.value) ? contactCopy.budgetError : "");
+      });
+    };
+    form.addEventListener("input", () => { success.hidden = true; validateBudgets(); });
+    form.addEventListener("change", () => { success.hidden = true; });
+    document.querySelector("#clear-inquiry")?.addEventListener("click", () => {
+      form.reset();
+      intent.value = "";
+      validateBudgets();
+      syncIntent();
+      draft.textContent = "";
+      emailLink.href = `mailto:${form.dataset.email}`;
+      const fallback = success.querySelector("details");
+      if (fallback) fallback.open = false;
+      const status = document.querySelector("#reset-status");
+      if (status) status.textContent = contactCopy.cleared;
+      intent.focus();
+    });
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
+      validateBudgets();
       if (!form.reportValidity()) return;
       // This honeypot prevents automated draft generation; no backend receives data.
       const values = new FormData(form);
       if (values.get("_gotcha")) return;
-      const subject = `${intent.selectedOptions[0].text} — portfolio inquiry`;
-      const lines: string[] = [];
-      for (const control of Array.from(form.elements)) {
-        if (!(control instanceof HTMLInputElement || control instanceof HTMLTextAreaElement)) continue;
-        if (control.disabled || !control.value.trim() || control.name === "_gotcha" || control.closest("fieldset[disabled]")) continue;
-        const label = control.labels?.[0]?.textContent?.trim() || control.name;
-        lines.push(`${label}: ${control.value.trim()}`);
-      }
-      const body = lines.join("\n\n");
+      const { subject, body } = prepareInquiry(values);
+      const status = document.querySelector("#reset-status");
+      if (status) status.textContent = "";
       const href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       emailLink.href = href;
       draft.textContent = `Subject: ${subject}\n\n${body}`;
@@ -89,7 +118,7 @@ import { identity } from "../data/site";
   }
 </script>
 <style>
-  .contact-panel { padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid var(--line); background: var(--surface); }
+  .contact-panel { min-width: 0; padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid var(--line); background: var(--surface); }
   label, legend { display: block; margin-bottom: .5rem; font-weight: 650; }
   input, select, textarea { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 48px; padding: .75rem; border: 1px solid var(--line); border-radius: 0; color: var(--ink); background: var(--paper); font: inherit; }
   textarea { resize: vertical; }
@@ -98,7 +127,13 @@ import { identity } from "../data/site";
   fieldset[hidden] { display: none; }
   .inquiry-fields { border: 0; padding: 0; margin: 0; }
   fieldset .contact-fields { margin: 0; }
-  legend { padding-inline: .4rem; }
+  legend { padding-inline: .4rem; max-width: 100%; white-space: normal; }
+  .contact-fields > div, .budget-grid > div { min-width: 0; }
+  .budget-fields { grid-column: 1 / -1; margin: 0; }
+  .budget-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); gap: .75rem; }
+  .clear-inquiry { padding: .75rem 1rem; border: 1px solid var(--line); color: var(--ink); text-align: left; }
+  .clear-inquiry:hover { background: var(--acid); color: #171b16; }
+  @media(max-width: 480px) { .budget-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .budget-grid > div:last-child { grid-column: 1 / -1; } }
   .field-hint, .email-fallback, .form-notice { margin-block: .65rem; color: var(--muted); font-size: .9rem; }
   .email-fallback { margin-top: 1.5rem; overflow-wrap: anywhere; }
   .email-fallback a { text-underline-offset: .25rem; }
