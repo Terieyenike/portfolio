@@ -33,14 +33,6 @@ export const talks: Talk[] = [
   },
 ];
 
-// These topics are supported by the existing talks and writing on this site.
-export const topics: SpeakingOption[] = [
-  { title: "Building and testing APIs", description: "Practical API development with Flask and testing workflows with Postman." },
-  { title: "Making API responses useful", description: "Turning JSON into tables, charts, and visual explanations with Postman." },
-  { title: "Building with AI and developer tools", description: "Hands-on lessons from the MCP, image captioning, and AI application tutorials on this site." },
-  { title: null, description: null, todo: "TODO: Supply additional approved speaking topics and abstracts." },
-];
-
 export const formats: SpeakingOption[] = [
   { title: null, description: null, todo: "TODO: Confirm offered formats (talk, workshop, panel), durations, and remote/in-person availability." },
 ];
@@ -48,7 +40,8 @@ export const formats: SpeakingOption[] = [
 export const speaking = {
   title: "Speaking",
   intro: "Practical sessions about building software and helping developers put tools to work.",
-  topicsIntro: "Topics grounded in my talks and published work. Tell me what your audience wants to learn.",
+  audienceHeading: "A session shaped around your audience",
+  audienceIntro: "Tell me who your audience is and what you’d like them to learn. We can discuss a topic and format that fit your event.",
   formatsFallback: "Share your preferred format, duration, and whether the event is remote or in person. We’ll discuss what fits.",
   mediaKitUrl: "/media-kit/",
   bookingUrl: "/contact/?intent=speaking",

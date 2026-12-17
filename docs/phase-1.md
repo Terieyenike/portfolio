@@ -11,7 +11,7 @@ system fonts, and layouts are retained. No deployment is included in this phase.
   `status: "draft"` excludes an entry from public lists. Unknown years and outcomes
   are `null`; `todo` records what needs confirming. Existing order is retained until
   the three most recent projects are confirmed.
-- `src/data/talks.ts`: past talks, topics, formats, booking/media-kit links, and typed
+- `src/data/talks.ts`: past talks, audience-focused introduction, formats, booking/media-kit links, and typed
   pending content. About and Résumé use the same past-talk records.
 - `src/data/services.ts`: inquiry scopes, deliverables, and proposed process. Set the
   optional `startingAt` string only when a real starting price should be shown.
@@ -63,7 +63,6 @@ It permits existing untyped Astro props without weakening unused-variable checks
 3. Supply factual outcomes for Track Trips, SQL Notes, and Teri's Portfolio.
 4. Supply ThreadMiner's description, outcome, year, stack, links, and ordering. It is
    a hidden draft until ready.
-5. Supply any additional approved speaking topics and abstracts.
 6. Confirm speaking formats, durations, and remote/in-person availability.
 7. Supply any additional past talks with event, date, and recording/event URL.
 8. Supply verified numbers with labels and source URLs, if wanted.
