@@ -6,7 +6,7 @@ const { projects } = Astro.props
 
 <div class="project-grid">
   {projects.map((project: Project, index: number) => (
-    <article class="project-card">
+    <article id={project.id} class="project-card">
       <div class="project-topline"><span class="project-number">0{index + 1} / {project.year || "PROJECT"}</span><span aria-hidden="true">↗</span></div>
       <div class="project-tags">{(project.tags || []).map((tag) => <span>{tag}</span>)}</div>
       <h3>{project.name}</h3>
