@@ -3,6 +3,7 @@ import BaseHead from './components/BaseHead.astro';
 import Header from './components/Header.astro';
 import Footer from './components/Footer.astro';
 import BackToTop from '../components/BackToTop.astro';
+import WorkSearch from '../components/WorkSearch.astro';
 import { loadEnv } from 'vite';
 
 const { GTAG_MEASUREMENT_ID } = loadEnv(process.env.NODE_ENV || 'production', process.cwd(), '');
@@ -24,6 +25,7 @@ const showBackToTop = Astro.url.pathname !== '/contact/';
 			<slot />
 		</div>
 		<Footer />
+        {import.meta.env.PUBLIC_WORK_SEARCH_ENABLED !== 'false' && <WorkSearch />}
 	    {showBackToTop && <BackToTop />}
 		<!-- Google tag (gtag.js) -->
     {

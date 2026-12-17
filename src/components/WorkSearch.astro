@@ -1,0 +1,403 @@
+---
+import { searchCopy as copy } from "../data/search";
+---
+
+<dialog
+  id="work-search"
+  aria-labelledby="work-search-title"
+  aria-describedby="work-search-description"
+  data-copy={JSON.stringify(copy)}
+>
+  <div class="work-search-inner">
+    <div class="work-search-heading">
+      <h2 id="work-search-title">{copy.title}</h2>
+      <button type="button" data-search-close aria-label={copy.close}>✕</button>
+    </div>
+    <p id="work-search-description">{copy.description}</p>
+    <form data-search-form>
+      <label for="work-search-query">{copy.label}</label>
+      <input
+        id="work-search-query"
+        type="search"
+        name="question"
+        minlength="3"
+        maxlength="800"
+        required
+        autocomplete="off"
+        placeholder={copy.placeholder}
+      />
+      <button type="submit" class="work-search-submit"
+        >{copy.submit} <span aria-hidden="true">↗</span></button
+      >
+    </form>
+    <div class="work-search-examples" aria-label="Example questions">
+      {
+        copy.examples.map((question) => (
+          <button type="button" data-search-example={question}>
+            {question}
+          </button>
+        ))
+      }
+    </div>
+    <p data-search-status role="status" class="work-search-status"></p>
+    <section data-search-results aria-label="Search results" hidden>
+      <h3>{copy.answerHeading}</h3>
+      <p data-search-answer class="work-search-answer"></p>
+      <h3 data-sources-heading>{copy.sourcesHeading}</h3>
+      <ol data-search-sources></ol>
+      <a href="/contact/" class="work-search-contact"
+        >{copy.contact} <span aria-hidden="true">↗</span></a
+      >
+    </section>
+    <p class="work-search-keyboard">
+      <kbd>Esc</kbd> to close · <kbd>Ctrl / ⌘ K</kbd> to open
+    </p>
+  </div>
+</dialog>
+<style is:global>
+  #work-search {
+    width: min(46rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 1rem 5rem #0004;
+  }
+  #work-search::backdrop {
+    background: #10150ec9;
+  }
+  .work-search-inner {
+    padding: clamp(1rem, 4vw, 2rem);
+  }
+  .work-search-heading {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .work-search-heading h2 {
+    font-size: clamp(1.6rem, 5vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+  }
+  [data-search-close] {
+    min-height: 44px;
+    min-width: 44px;
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  #work-search-description {
+    color: var(--muted);
+    margin: 1rem 0 1.5rem;
+  }
+  [data-search-form] {
+    display: grid;
+    gap: 0.75rem;
+  }
+  [data-search-form] label {
+    font-weight: 600;
+  }
+  #work-search-query {
+    min-width: 0;
+    width: 100%;
+    padding: 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+  }
+  #work-search-query::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  .work-search-submit {
+    justify-self: start;
+    min-height: 44px;
+    padding: 0.7rem 1rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 600;
+  }
+  .work-search-submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+  .work-search-examples {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .work-search-examples button {
+    min-height: 44px;
+    text-align: left;
+    font-size: 0.85rem;
+    border: 1px solid var(--line);
+    padding: 0.5rem 0.75rem;
+  }
+  .work-search-examples button:hover {
+    background: var(--surface);
+  }
+  .work-search-status,
+  .work-search-keyboard {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .work-search-status:empty {
+    display: none;
+  }
+  [data-search-results] {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+  }
+  [data-search-results] h3 {
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .work-search-answer {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+  [data-search-sources] {
+    list-style: decimal;
+    padding-left: 1.5rem;
+  }
+  [data-search-sources] li {
+    margin-bottom: 1.25rem;
+    overflow-wrap: anywhere;
+  }
+  [data-search-sources] a,
+  .work-search-contact {
+    color: var(--olive);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  [data-search-sources] p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-top: 0.35rem;
+    line-height: 1.65;
+  }
+  .work-search-contact {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .work-search-keyboard {
+    margin-top: 1.5rem;
+  }
+  body:has(#work-search[open]) {
+    overflow: hidden;
+  }
+</style>
+<script>
+  import { retrieve, sourcesFor } from "../search/retrieve";
+  import { sseFrames } from "../search/sse";
+  import type { SearchChunk, Source } from "../search/types";
+  import type { searchCopy } from "../data/search";
+  function initWorkSearch() {
+    const dialog = document.querySelector<HTMLDialogElement>("#work-search");
+    if (!dialog) return;
+    const copy = JSON.parse(dialog.dataset.copy!) as typeof searchCopy;
+    const query = dialog.querySelector<HTMLInputElement>("#work-search-query")!;
+    const form = dialog.querySelector<HTMLFormElement>("form")!;
+    const submit = form.querySelector<HTMLButtonElement>("button")!;
+    const status = dialog.querySelector<HTMLElement>("[data-search-status]")!;
+    const results = dialog.querySelector<HTMLElement>("[data-search-results]")!;
+    const answer = dialog.querySelector<HTMLElement>("[data-search-answer]")!;
+    const list = dialog.querySelector<HTMLOListElement>(
+      "[data-search-sources]",
+    )!;
+    const sourceHeading = dialog.querySelector<HTMLElement>(
+      "[data-sources-heading]",
+    )!;
+    let corpus: Promise<SearchChunk[]> | undefined;
+    let active: AbortController | undefined;
+    let opener: HTMLElement | null = null;
+    const load = () =>
+      (corpus ||= fetch("/search-index.json")
+        .then((response) => {
+          if (!response.ok) throw new Error("Source search unavailable.");
+          return response.json();
+        })
+        .then((data: { chunks: SearchChunk[] }) => data.chunks)
+        .catch((error) => {
+          corpus = undefined;
+          throw error;
+        }));
+    const open = () => {
+      if (dialog.open) return;
+      opener =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+      dialog.showModal();
+      query.focus();
+      load().catch(() => {});
+    };
+    document
+      .querySelectorAll("[data-work-search]")
+      .forEach((button) => button.addEventListener("click", open));
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key === "Escape" && dialog.open) {
+          event.preventDefault();
+          dialog.close();
+          return;
+        }
+        if (
+          (event.metaKey || event.ctrlKey) &&
+          event.key.toLowerCase() === "k" &&
+          !event.altKey
+        ) {
+          event.preventDefault();
+          if (dialog.open) dialog.close();
+          else open();
+        }
+      },
+      true,
+    );
+    dialog
+      .querySelector("[data-search-close]")!
+      .addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => {
+      active?.abort();
+      opener?.focus();
+    });
+    const renderSources = (sources: Source[]) => {
+      list.replaceChildren();
+      sourceHeading.hidden = !sources.length;
+      for (const source of sources) {
+        if (!source.href.startsWith("/") || source.href.startsWith("//"))
+          continue;
+        const item = document.createElement("li"),
+          link = document.createElement("a"),
+          excerpt = document.createElement("p");
+        link.href = source.href;
+        link.textContent = source.title;
+        excerpt.textContent =
+          source.excerpt.length > 450
+            ? `${source.excerpt.slice(0, 450)}…`
+            : source.excerpt;
+        item.append(link, excerpt);
+        list.append(item);
+      }
+    };
+    async function search() {
+      const question = query.value.trim();
+      if (question.length < 3 || question.length > 800) {
+        status.textContent = copy.invalid;
+        query.focus();
+        return;
+      }
+      active?.abort();
+      const controller = new AbortController();
+      active = controller;
+      submit.disabled = true;
+      results.hidden = true;
+      results.setAttribute("aria-busy", "true");
+      answer.textContent = "";
+      list.replaceChildren();
+      status.textContent = copy.searching;
+      let fallback: Source[] = [];
+      try {
+        const hits = retrieve(question, await load());
+        fallback = sourcesFor(
+          hits.filter(
+            (hit, i) =>
+              hits.findIndex((other) => other.href === hit.href) === i,
+          ),
+        );
+        if (controller.signal.aborted) return;
+        const response = await fetch("/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question }),
+          signal: controller.signal,
+        });
+        if (!response.ok || !response.body) {
+          let code = "";
+          try {
+            code = (await response.json()).code;
+          } catch {
+            /* A static-only host may return HTML. */
+          }
+          status.textContent =
+            code === "disabled" ||
+            code === "unconfigured" ||
+            response.status === 404
+              ? copy.preview
+              : response.status === 429
+                ? copy.rateLimited
+                : copy.error;
+          renderSources(fallback);
+          answer.textContent = fallback.length ? copy.passages : copy.unknown;
+          results.hidden = false;
+          return;
+        }
+        status.textContent = copy.answering;
+        results.hidden = false;
+        const reader = response.body.getReader(),
+          decoder = new TextDecoder();
+        let buffer = "",
+          complete = false;
+        try {
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const parsed = sseFrames(buffer);
+            buffer = parsed.rest;
+            for (const event of parsed.frames) {
+              const data = JSON.parse(event.data);
+              if (event.event === "sources") renderSources(data);
+              if (event.event === "delta") answer.textContent += String(data);
+              if (event.event === "error")
+                throw new Error("Incomplete answer.");
+              if (event.event === "done") complete = true;
+            }
+          }
+          if (!complete) throw new Error("Incomplete answer.");
+          status.textContent =
+            answer.textContent === copy.unknown ? "" : copy.generated;
+        } finally {
+          await reader.cancel().catch(() => {});
+        }
+      } catch {
+        if (!controller.signal.aborted) {
+          status.textContent = copy.error;
+          answer.textContent = fallback.length ? copy.passages : copy.unknown;
+          renderSources(fallback);
+          results.hidden = false;
+        }
+      } finally {
+        if (active === controller) {
+          submit.disabled = false;
+          results.setAttribute("aria-busy", "false");
+        }
+      }
+    }
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      search();
+    });
+    dialog
+      .querySelectorAll<HTMLButtonElement>("[data-search-example]")
+      .forEach((button) =>
+        button.addEventListener("click", () => {
+          query.value = button.dataset.searchExample!;
+          search();
+        }),
+      );
+  }
+  initWorkSearch();
+</script>

@@ -1,4 +1,5 @@
 {
+  "functions": { "api/ask.ts": { "maxDuration": 60 } },
   "headers": [
     {
       "source": "/articles/:path*.md",

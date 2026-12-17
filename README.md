@@ -213,3 +213,64 @@ participating search engines of the live sitemap's canonical URLs. The command
 checks the deployed verification file before submitting and reports receipt
 separately from indexing. Keep `public/indexnow-key.txt` available at its current
 URL. IndexNow does not submit articles to Google Search Console.
+
+## Optional work search (Phase 3 review)
+
+The site stays static. `api/ask.ts` is a standalone Vercel Node.js 24 function;
+no Astro server adapter is needed. The header search button and Cmd/Ctrl+K open
+an accessible native dialog. Source passages load only when it opens. Without
+AI configuration, it offers source search with excerpts and links.
+
+`npm run search:index` chunks published posts, published projects, talks, the
+shared bio, and service descriptions into `src/search/generated/index.json`.
+Draft projects and TODO metadata are excluded. `npm run build` refreshes those
+chunks without making paid requests. After content changes, run
+`npm run search:embed` with your own `OPENAI_API_KEY` to generate/cache
+512-dimensional `text-embedding-3-small` vectors, then commit the updated index.
+Unchanged chunks reuse vectors. If embeddings are missing or stale, AI fails
+closed and source search still works. Only plain passages, never vectors or
+secrets, appear in `/search-index.json`.
+
+For local review:
+
+```sh
+npm run build
+npm run preview:search
+# http://127.0.0.1:4323 — source search only
+# Once embeddings are ready and the local key has credit:
+npm run preview:search -- --ai
+```
+
+The review server binds only to loopback. Its in-memory limiter/cache is for
+local review; deployment requires Redis. `astro dev` previews source search;
+`preview:search` also runs the real API handler locally.
+
+Copy the variable names from `.env.example`. In Vercel, set Node.js to 24.x,
+configure `OPENAI_API_KEY`, `UPSTASH_REDIS_REST_URL`,
+`UPSTASH_REDIS_REST_TOKEN`, and a random `AI_SEARCH_RATE_LIMIT_SALT`, then set
+`AI_SEARCH_ENABLED=true` only after generating embeddings and testing the
+preview deployment. Answer model defaults to `gpt-6.1-terra` and is configurable
+through `AI_SEARCH_MODEL`. Redis provides atomic limits of eight requests per
+visitor per minute and 100 uncached requests per 24-hour window, plus one-hour
+answer caching. Cache keys include corpus version and model. A Redis outage
+fails closed. Visitor IPs are HMAC-hashed; questions are not logged by the code.
+OpenAI receives the question and retrieved public passages (`store: false`);
+the Redis cache holds normalized-question hashes, answers, and public sources.
+
+`AI_SEARCH_ENABLED=false` is the runtime kill switch for paid requests.
+`PUBLIC_WORK_SEARCH_ENABLED=false` hides the complete search interface on the
+next build. All content, navigation, and contact options remain available.
+
+The endpoint bounds input and output, checks the request origin, treats retrieved
+text as untrusted data, gives the model no tools, and checks citation numbers.
+Interrupted/uncited answers are cleared. Low-confidence retrieval returns
+"I don't have that on this site" with a contact link. These safeguards reduce
+unsupported answers; citations still need human review. Tests use synthetic
+fixtures and mocked provider streams: `npm run test:search`. Before enabling
+production AI, verify real provider streaming, unknown questions, citation
+accuracy, cancellation, and distributed Redis limits on a Vercel preview.
+
+Activation TODOs: fund the existing OpenAI project (the local key returned
+`credit_balance_exhausted` during review), supply the two Redis credentials and
+rate-limit salt, generate embeddings, and complete the real-provider preview
+checks. No new biographical content is required for this phase.
