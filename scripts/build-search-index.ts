@@ -189,8 +189,8 @@ const index: SearchIndex = {
     `${model}:${dimensions}:` +
       JSON.stringify(chunks.map(({ vector: _vector, ...chunk }) => chunk)),
   ).slice(0, 20),
-  embeddingModel: complete ? model : null,
-  dimensions: complete ? dimensions : null,
+  embeddingModel: model,
+  dimensions,
   chunks,
 };
 await mkdir("src/search/generated", { recursive: true });
