@@ -311,12 +311,7 @@ import { searchCopy as copy } from "../data/search";
       let fallback: Source[] = [];
       try {
         const hits = retrieve(question, await load());
-        fallback = sourcesFor(
-          hits.filter(
-            (hit, i) =>
-              hits.findIndex((other) => other.href === hit.href) === i,
-          ),
-        );
+        fallback = sourcesFor(hits);
         if (controller.signal.aborted) return;
         const response = await fetch("/api/ask", {
           method: "POST",

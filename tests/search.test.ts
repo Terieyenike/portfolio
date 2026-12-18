@@ -8,7 +8,7 @@ import {
 } from "../src/search/handler";
 import { localStore, redisStore, visitorKey } from "../src/search/storage";
 import { sseFrames } from "../src/search/sse";
-import { retrieve } from "../src/search/retrieve";
+import { retrieve, sourcesFor } from "../src/search/retrieve";
 import type { SearchIndex } from "../src/search/types";
 
 const index: SearchIndex = {
@@ -355,4 +355,28 @@ test("cache keys separate Groq and OpenAI even when model names match", async ()
     )(req())
   ).text();
   assert.equal(requests, 3);
+});
+
+test("passages from the same page share one citation while distinct anchors remain separate", () => {
+  const first = index.chunks[0];
+  const second = { ...first, id: "second", text: "A second relevant passage." };
+  const other = {
+    ...first,
+    id: "other",
+    href: "/projects/#other",
+    title: "Other project",
+  };
+  const sources = sourcesFor([first, second, first, other]);
+  assert.equal(sources.length, 2);
+  assert.deepEqual(
+    sources.map((source) => source.id),
+    [1, 2],
+  );
+  assert.equal(sources[0].excerpt, `${first.text}\n\n${second.text}`);
+  assert.equal(sources[1].href, other.href);
+  assert.equal(
+    validAnswer("Python project [1]. Other project [2].", sources),
+    true,
+  );
+  assert.equal(validAnswer("Missing source [3].", sources), false);
 });

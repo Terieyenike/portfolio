@@ -109,7 +109,7 @@ export function createHandler(
       )
         return json(429, "rate-limit");
       const key = digest(
-        `v2:${settings.provider}:${index.version}:${settings.model}:${question.toLowerCase().replace(/\s+/g, " ")}`,
+        `v3:${settings.provider}:${index.version}:${settings.model}:${question.toLowerCase().replace(/\s+/g, " ")}`,
       );
       const cached = await store.get(key);
       if (cached) {

@@ -92,10 +92,27 @@ export function retrieve(
 }
 
 export function sourcesFor(chunks: SearchChunk[]): Source[] {
-  return chunks.map((chunk, index) => ({
-    id: index + 1,
-    title: chunk.title,
-    href: chunk.href,
-    excerpt: chunk.text,
+  // Multiple retrieved passages can belong to one page. Give that page a single
+  // citation number while retaining all of its relevant passages for grounding.
+  const pages = new Map<string, { source: Source; passages: Set<string> }>();
+  for (const chunk of chunks) {
+    let page = pages.get(chunk.href);
+    if (!page) {
+      page = {
+        source: {
+          id: pages.size + 1,
+          title: chunk.title,
+          href: chunk.href,
+          excerpt: "",
+        },
+        passages: new Set(),
+      };
+      pages.set(chunk.href, page);
+    }
+    page.passages.add(chunk.text);
+  }
+  return [...pages.values()].map(({ source, passages }) => ({
+    ...source,
+    excerpt: [...passages].join("\n\n"),
   }));
 }
