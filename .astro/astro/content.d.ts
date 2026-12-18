@@ -213,7 +213,49 @@ declare module 'astro:content' {
 	};
 
 	type DataEntryMap = {
-		
+		"projects": {
+"caption-image": {
+	id: "caption-image";
+  collection: "projects";
+  data: InferEntrySchema<"projects">
+};
+"file-organizer": {
+	id: "file-organizer";
+  collection: "projects";
+  data: InferEntrySchema<"projects">
+};
+"smart-shopping-list": {
+	id: "smart-shopping-list";
+  collection: "projects";
+  data: InferEntrySchema<"projects">
+};
+"sql-notes": {
+	id: "sql-notes";
+  collection: "projects";
+  data: InferEntrySchema<"projects">
+};
+"teri-s-portfolio": {
+	id: "teri-s-portfolio";
+  collection: "projects";
+  data: InferEntrySchema<"projects">
+};
+"threadminer": {
+	id: "threadminer";
+  collection: "projects";
+  data: InferEntrySchema<"projects">
+};
+"track-trips": {
+	id: "track-trips";
+  collection: "projects";
+  data: InferEntrySchema<"projects">
+};
+"waitlist-app": {
+	id: "waitlist-app";
+  collection: "projects";
+  data: InferEntrySchema<"projects">
+};
+};
+
 	};
 
 	type AnyEntryMap = ContentEntryMap & DataEntryMap;
