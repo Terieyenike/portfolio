@@ -1,0 +1,16 @@
+{
+  "title": "Waitlist App",
+  "description": "A Next.js launch waitlist that securely captures and saves user email addresses in a Xata database.",
+  "demoLink": "https://waitlist-app-vert.vercel.app/",
+  "repositoryUrl": "https://github.com/Terieyenike/xata-with-nextjs",
+  "outcome": "Winner of Xata’s hackathon, built in September 2023.",
+  "tags": [
+    "Next.js",
+    "Xata",
+    "Hackathon"
+  ],
+  "order": 20,
+  "year": 2023,
+  "status": "published",
+  "todo": []
+}

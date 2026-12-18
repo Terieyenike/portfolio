@@ -50,7 +50,7 @@ const articleSchema = {
   inLanguage: "en",
   isAccessibleForFree: true,
   description,
-  ...(coverImage ? { image: [new URL(coverImage.src, Astro.site!).href] } : {}),
+  image: [new URL(`/og/${post.slug}.png`, Astro.site!).href],
   datePublished: pubDate.toISOString(),
   dateModified: (updatedDate || pubDate).toISOString(),
   author: { "@id": `${new URL("/", Astro.site!).href}#person` },
@@ -63,7 +63,7 @@ const articleSchema = {
 <BaseLayout
   title={seoTitle || title}
   description={description}
-  image={coverImage?.src || undefined}
+  image={new URL(`/og/${post.slug}.png`, Astro.site!).href}
   canonicalUrl={canonicalUrl}
   pageSchema={articleSchema}
   pageType="article"
@@ -251,7 +251,7 @@ document.addEventListener('DOMContentLoaded', function () {
       navigator.clipboard.writeText(codeBlock.innerText).then(() => {
         button.innerHTML = 'Copied!';
         setTimeout(() => {
-          button.innerHTML = `<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\" ry=\"2\"></rect><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg>`;
+          button.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
         }, 1200);
       });
     });

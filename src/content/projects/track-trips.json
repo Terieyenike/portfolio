@@ -1,0 +1,19 @@
+{
+  "title": "Track Trips",
+  "description": "A travel journal and trip planner for documenting journeys with photos and setting a date for the next trip.",
+  "demoLink": "https://tracktrips-app.vercel.app/",
+  "repositoryUrl": "https://github.com/Terieyenike/track-trips",
+  "tags": [
+    "Next.js",
+    "Supabase",
+    "Travel"
+  ],
+  "order": 10,
+  "year": null,
+  "status": "published",
+  "todo": [
+    "TODO: Confirm project year and recency order.",
+    "TODO: Supply a factual one-line outcome."
+  ],
+  "outcome": null
+}

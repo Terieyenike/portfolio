@@ -4,8 +4,8 @@ import ProjectList from '../../components/ProjectList.astro';
 import { getProjects } from '../../data/projects';
 
 const projects = await getProjects();
-const featured = projects.filter((project) => project.featured);
-const others = projects.filter((project) => !project.featured);
+const featured = projects.slice(0, 3);
+const others = projects.slice(3);
 ---
 
 <BaseLayout

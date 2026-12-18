@@ -1,0 +1,18 @@
+{
+  "title": "SQL Notes",
+  "description": "Practical notes covering SQL setup, database creation, and common workflows.",
+  "repositoryUrl": "https://github.com/Terieyenike/SQL-notes",
+  "tags": [
+    "SQL",
+    "PostgreSQL",
+    "Learning"
+  ],
+  "order": 60,
+  "year": null,
+  "status": "published",
+  "todo": [
+    "TODO: Confirm project year and recency order.",
+    "TODO: Supply a factual one-line outcome."
+  ],
+  "outcome": null
+}

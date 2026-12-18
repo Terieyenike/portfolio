@@ -1,12 +1,8 @@
 ---
 import HeaderLink from "./HeaderLink.astro";
 
-const menu = [
-  { link: "/projects/", label: "Work" },
-  { link: "/blog/", label: "Writing" },
-  { link: "/about/", label: "About" },
-  { link: "/resume/", label: "Résumé" },
-];
+import { navigation as menu } from "../../data/site";
+import { searchCopy } from "../../data/search";
 ---
 
 <header id="site-header" class="site-header sticky top-0 z-[999] border-b">
@@ -27,6 +23,7 @@ const menu = [
     </nav>
 
     <div class="flex items-center gap-2">
+      {import.meta.env.PUBLIC_WORK_SEARCH_ENABLED !== 'false' && <button type="button" data-work-search class="site-icon-button grid h-11 w-11 place-items-center rounded-full" aria-label={searchCopy.open} title="Search & ask (Ctrl / ⌘ K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>}
       <a href="/contact/" class="site-contact-link hidden px-4 py-2 text-sm font-semibold sm:inline-flex">Let’s talk <span aria-hidden="true">↗</span></a>
       <button id="themeToggle" class="site-icon-button grid h-11 w-11 place-items-center rounded-full" aria-label="Switch to dark theme" title="Switch color theme">
         <svg class="sun h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -88,7 +85,8 @@ const menu = [
 </style>
 
 <script is:inline>
-  const savedTheme = window.localStorage.getItem("theme");
+  let savedTheme = null;
+  try { savedTheme = window.localStorage.getItem("theme"); } catch { /* Theme still works when storage is unavailable. */ }
   const theme = savedTheme === "dark" || savedTheme === "light"
     ? savedTheme
     : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -102,7 +100,7 @@ const menu = [
   updateThemeLabel();
   themeToggle?.addEventListener("click", () => {
     const dark = document.documentElement.classList.toggle("dark");
-    window.localStorage.setItem("theme", dark ? "dark" : "light");
+    try { window.localStorage.setItem("theme", dark ? "dark" : "light"); } catch { /* Keep the current session usable. */ }
     document.querySelector("iframe.giscus-frame")?.contentWindow?.postMessage(
       { giscus: { setConfig: { theme: dark ? "dark_dimmed" : "light" } } },
       "https://giscus.app"

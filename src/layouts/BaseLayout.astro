@@ -3,6 +3,7 @@ import BaseHead from './components/BaseHead.astro';
 import Header from './components/Header.astro';
 import Footer from './components/Footer.astro';
 import BackToTop from '../components/BackToTop.astro';
+import WorkSearch from '../components/WorkSearch.astro';
 import { loadEnv } from 'vite';
 
 const { GTAG_MEASUREMENT_ID } = loadEnv(process.env.NODE_ENV || 'production', process.cwd(), '');
@@ -24,6 +25,7 @@ const showBackToTop = Astro.url.pathname !== '/contact/';
 			<slot />
 		</div>
 		<Footer />
+        {import.meta.env.PUBLIC_WORK_SEARCH_ENABLED !== 'false' && <WorkSearch />}
 	    {showBackToTop && <BackToTop />}
 		<!-- Google tag (gtag.js) -->
     {
@@ -33,6 +35,8 @@ const showBackToTop = Astro.url.pathname !== '/contact/';
         <script type='text/partytown' is:inline define:vars={{ GTAG_MEASUREMENT_ID }}>
           window.dataLayer = window.dataLayer || [];
           function gtag() {
+            // Google Analytics expects an arguments object in the data layer.
+            // eslint-disable-next-line prefer-rest-params
             dataLayer.push(arguments);
           }
           gtag('js', new Date());

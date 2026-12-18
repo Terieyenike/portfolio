@@ -4,4 +4,4 @@
 export const SITE_TITLE = "Teri Eyenike";
 export const SITE_TAGLINE = "Software Engineer & Developer Advocate in Nigeria";
 export const SITE_DESCRIPTION =
-	"Teri Eyenike is a software engineer and developer advocate in Nigeria. Explore web projects, developer education, technical writing, and ways to collaborate.";
+	"Developer advocate who builds what he teaches. Explore Teri Eyenike’s software projects and technical writing, book a talk, or discuss a role.";
