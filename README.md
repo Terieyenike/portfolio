@@ -221,56 +221,72 @@ no Astro server adapter is needed. The header search button and Cmd/Ctrl+K open
 an accessible native dialog. Source passages load only when it opens. Without
 AI configuration, it offers source search with excerpts and links.
 
+The default answer provider is Groq, using `openai/gpt-oss-120b` hosted by Groq
+and authenticated with `GROQ_API_KEY`. The model's `openai/` namespace does not
+make this an OpenAI API request. Use Groq's Free plan for this trial; provider
+quotas still apply. No automatic fallback to a paid provider is configured.
+Groq uses conservative local keyword retrieval over the bundled public corpus:
+no OpenAI key, paid embeddings, or vector database is required. Paraphrase
+matching is less flexible than semantic retrieval; uncertain queries return the
+contact fallback rather than drawing on general model knowledge.
+
 `npm run search:index` chunks published posts, published projects, talks, the
 shared bio, and service descriptions into `src/search/generated/index.json`.
 Draft projects and TODO metadata are excluded. `npm run build` refreshes those
-chunks without making paid requests. After content changes, run
-`npm run search:embed` with your own `OPENAI_API_KEY` to generate/cache
-512-dimensional `text-embedding-3-small` vectors, then commit the updated index.
-Unchanged chunks reuse vectors. If embeddings are missing or stale, AI fails
-closed and source search still works. Only plain passages, never vectors or
+chunks without making API requests. Only plain passages, never vectors or
 secrets, appear in `/search-index.json`.
 
-For local review:
+For local review, keep credentials in ignored `.env.local`:
+
+```dotenv
+GROQ_API_KEY=your-groq-key
+AI_SEARCH_PROVIDER=groq
+GROQ_MODEL=openai/gpt-oss-120b
+```
 
 ```sh
 npm run build
-npm run preview:search
-# http://127.0.0.1:4323 — source search only
-# Once embeddings are ready and the local key has credit:
 npm run preview:search -- --ai
+# http://127.0.0.1:4323 — real Groq answers
+# Omit --ai for source search only.
 ```
 
-The review server binds only to loopback. Its in-memory limiter/cache is for
-local review; deployment requires Redis. `astro dev` previews source search;
-`preview:search` also runs the real API handler locally.
+The review server binds only to loopback. Without Redis credentials it uses an
+in-memory limiter/cache for local review. If Redis credentials are present,
+it uses Redis instead. Deployment requires Redis. `astro dev` previews source
+search; `preview:search` also runs the real API handler locally.
 
-Copy the variable names from `.env.example`. In Vercel, set Node.js to 24.x,
-configure `OPENAI_API_KEY`, `UPSTASH_REDIS_REST_URL`,
-`UPSTASH_REDIS_REST_TOKEN`, and a random `AI_SEARCH_RATE_LIMIT_SALT`, then set
-`AI_SEARCH_ENABLED=true` only after generating embeddings and testing the
-preview deployment. Answer model defaults to `gpt-6.1-terra` and is configurable
-through `AI_SEARCH_MODEL`. Redis provides atomic limits of eight requests per
-visitor per minute and 100 uncached requests per 24-hour window, plus one-hour
-answer caching. Cache keys include corpus version and model. A Redis outage
-fails closed. Visitor IPs are HMAC-hashed; questions are not logged by the code.
-OpenAI receives the question and retrieved public passages (`store: false`);
-the Redis cache holds normalized-question hashes, answers, and public sources.
+For Vercel, set Node.js to 24.x and configure `AI_SEARCH_PROVIDER=groq`,
+`GROQ_API_KEY`, optional `GROQ_MODEL`, `UPSTASH_REDIS_REST_URL`,
+`UPSTASH_REDIS_REST_TOKEN`, and a random `AI_SEARCH_RATE_LIMIT_SALT`.
+Set `AI_SEARCH_ENABLED=true` to enable answers. Redis provides atomic limits of
+eight requests per visitor per minute and 100 uncached requests per 24-hour
+window, plus one-hour answer caching. Provider limits may be lower; upstream
+429 responses produce a helpful limit message. Cache keys include provider,
+corpus version, and model. A Redis outage fails closed. Visitor IPs are
+HMAC-hashed; questions are not logged by the code. The selected answer provider
+receives the question and matching public passages; Redis caches answers and
+public sources under hashed question keys.
 
-`AI_SEARCH_ENABLED=false` is the runtime kill switch for paid requests.
+`AI_SEARCH_ENABLED=false` is the runtime kill switch for AI requests.
 `PUBLIC_WORK_SEARCH_ENABLED=false` hides the complete search interface on the
 next build. All content, navigation, and contact options remain available.
+
+The optional OpenAI path remains available only through an explicit
+`AI_SEARCH_PROVIDER=openai` setting. It requires `OPENAI_API_KEY`, funded API
+usage, and `npm run search:embed` to create/cache 512-dimensional
+`text-embedding-3-small` vectors after content changes. Unchanged chunks reuse
+vectors; missing/stale vectors disable OpenAI answers. Never run `search:embed`
+for the Groq-only trial. `AI_SEARCH_MODEL` configures only the OpenAI model;
+`GROQ_MODEL` configures only the Groq model.
 
 The endpoint bounds input and output, checks the request origin, treats retrieved
 text as untrusted data, gives the model no tools, and checks citation numbers.
 Interrupted/uncited answers are cleared. Low-confidence retrieval returns
 "I don't have that on this site" with a contact link. These safeguards reduce
 unsupported answers; citations still need human review. Tests use synthetic
-fixtures and mocked provider streams: `npm run test:search`. Before enabling
-production AI, verify real provider streaming, unknown questions, citation
-accuracy, cancellation, and distributed Redis limits on a Vercel preview.
+fixtures and mocked provider streams: `npm run test:search`.
 
-Activation TODOs: fund the existing OpenAI project (the local key returned
-`credit_balance_exhausted` during review), supply the two Redis credentials and
-rate-limit salt, generate embeddings, and complete the real-provider preview
-checks. No new biographical content is required for this phase.
+Before deploying, verify streaming, unknown questions, citation accuracy,
+cancellation, provider quotas, and distributed Redis limits on a Vercel preview.
+No new biographical content or OpenAI credits are needed for the Groq trial.

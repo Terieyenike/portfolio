@@ -5,6 +5,9 @@ import { resolve, extname } from "node:path";
 import { loadEnv } from "vite";
 const env = loadEnv("production", process.cwd(), "");
 for (const key of [
+  "AI_SEARCH_PROVIDER",
+  "GROQ_API_KEY",
+  "GROQ_MODEL",
   "OPENAI_API_KEY",
   "AI_SEARCH_MODEL",
   "UPSTASH_REDIS_REST_URL",

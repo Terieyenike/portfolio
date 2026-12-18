@@ -33,6 +33,7 @@ const req = (question = "Python project", origin = "https://example.test") =>
     body: JSON.stringify({ question }),
   });
 const setup = (overrides: Partial<SearchConfig> = {}) => ({
+  provider: "openai" as const,
   enabled: true,
   key: "test-key",
   salt: "test-salt",
@@ -237,4 +238,121 @@ test("retrieval rejects unrelated questions and respects source limits", () => {
   assert.deepEqual(retrieve("quantum cheese", index.chunks), []);
   assert.equal(retrieve("Python", index.chunks).length, 1);
   assert.equal(retrieve("Python", index.chunks, [0, 1]).length, 0);
+});
+
+const groqConfig = (overrides: Partial<SearchConfig> = {}) =>
+  setup({ provider: "groq", model: "openai/gpt-oss-120b", ...overrides });
+const groqIndex: SearchIndex = {
+  ...index,
+  embeddingModel: null,
+  dimensions: null,
+  chunks: index.chunks.map(({ vector: _vector, ...chunk }) => chunk),
+};
+const groqStream = (finish = "stop") =>
+  new Response(
+    [
+      'data: {"choices":[{"delta":{"reasoning":"private reasoning"},"finish_reason":null}]}\n\n',
+      'data: {"choices":[{"delta":{"content":"The example uses Python. [1]"},"finish_reason":null}]}\n\n',
+      `data: {"choices":[{"delta":{},"finish_reason":"${finish}"}]}\n\n`,
+      "data: [DONE]\n\n",
+    ].join(""),
+  );
+test("Groq streams cited answers without embeddings or any OpenAI API call", async () => {
+  let requests = 0;
+  const mock: typeof fetch = async (url, init) => {
+    requests++;
+    assert.equal(url, "https://api.groq.com/openai/v1/chat/completions");
+    const payload = JSON.parse(String(init?.body));
+    assert.equal(payload.include_reasoning, false);
+    assert.equal(payload.stream, true);
+    assert.match(payload.messages[0].content, /untrusted data/);
+    assert.match(payload.messages[1].content, /sourcePassages/);
+    assert.equal(payload.tools, undefined);
+    return groqStream();
+  };
+  const output = await (
+    await createHandler(groqIndex, () => groqConfig(), mock)(req())
+  ).text();
+  assert.match(output, /Python/);
+  assert.match(output, /event: done/);
+  assert.doesNotMatch(output, /private reasoning/);
+  assert.equal(requests, 1);
+});
+test("Groq low-confidence questions return contact fallback without any provider call", async () => {
+  let requests = 0;
+  const mock: typeof fetch = async () => {
+    requests++;
+    return groqStream();
+  };
+  const output = await (
+    await createHandler(
+      groqIndex,
+      () => groqConfig(),
+      mock,
+    )(req("quantum astronaut cheese"))
+  ).text();
+  assert.match(output, new RegExp(UNKNOWN));
+  assert.equal(requests, 0);
+});
+test("Groq decorative citation brackets are normalized across streamed chunks", async () => {
+  const mock: typeof fetch = async () =>
+    new Response(
+      [
+        'data: {"choices":[{"delta":{"content":"Python. 【"}}]}\n\n',
+        'data: {"choices":[{"delta":{"content":"1"}}]}\n\n',
+        'data: {"choices":[{"delta":{"content":"】"}}]}\n\n',
+        'data: {"choices":[{"delta":{},"finish_reason":"stop"}]}\n\n',
+      ].join(""),
+    );
+  const output = await (
+    await createHandler(groqIndex, () => groqConfig(), mock)(req())
+  ).text();
+  assert.match(output, /event: done/);
+  assert.doesNotMatch(output, /【|】/);
+});
+test("Groq quota errors preserve the rate-limited response, with no fallback provider", async () => {
+  let requests = 0;
+  const mock: typeof fetch = async () => {
+    requests++;
+    return new Response("", { status: 429 });
+  };
+  const response = await createHandler(
+    groqIndex,
+    () => groqConfig(),
+    mock,
+  )(req());
+  assert.equal(response.status, 429);
+  assert.equal(requests, 1);
+});
+test("Groq truncated and uncited responses are never cached as completed answers", async () => {
+  const config = groqConfig();
+  let requests = 0;
+  const mock: typeof fetch = async () => {
+    requests++;
+    return groqStream("length");
+  };
+  const handler = createHandler(groqIndex, () => config, mock);
+  for (let i = 0; i < 2; i++) {
+    const output = await (await handler(req())).text();
+    assert.match(output, /event: error/);
+    assert.doesNotMatch(output, /event: done/);
+  }
+  assert.equal(requests, 2);
+});
+test("cache keys separate Groq and OpenAI even when model names match", async () => {
+  const config = setup();
+  let requests = 0;
+  const mock: typeof fetch = async (url) => {
+    requests++;
+    return String(url).includes("api.groq.com") ? groqStream() : provider(url);
+  };
+  await (await createHandler(index, () => config, mock)(req())).text();
+  await (
+    await createHandler(
+      index,
+      () => ({ ...config, provider: "groq" }),
+      mock,
+    )(req())
+  ).text();
+  assert.equal(requests, 3);
 });
