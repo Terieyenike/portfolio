@@ -3,7 +3,7 @@ import { intents, currencies, contactCopy } from "../data/contact";
 import { identity } from "../data/site";
 ---
 <div class="contact-panel">
-  <p class="field-hint">This form prepares a draft in your email app. You’ll review and send it there.</p>
+  <p class="field-hint">{contactCopy.draftIntro}</p>
   <form id="inquiry-form" data-email={identity.email}>
     <fieldset id="inquiry-fields" class="inquiry-fields" disabled>
     <label for="intent">What brings you here?</label>
@@ -31,6 +31,13 @@ import { identity } from "../data/site";
     <label for="message">{contactCopy.messageLabel}</label>
     <p id="message-help" class="field-hint">{contactCopy.messageHint}</p>
     <textarea id="message" name="message" rows="7" required minlength="20" maxlength="5000" aria-describedby="message-help"></textarea>
+    <div class="email-provider">
+      <label for="email-provider">{contactCopy.providerLabel}</label>
+      <select id="email-provider" name="emailProvider" aria-describedby="provider-help">
+        {contactCopy.providers.map((provider) => <option value={provider.value}>{provider.label}</option>)}
+      </select>
+      <p id="provider-help" class="field-hint">{contactCopy.providerHint}</p>
+    </div>
     <div class="honeypot" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="_gotcha" tabindex="-1" autocomplete="off" /></div>
     <p class="field-hint">I’ll use these details to respond to your inquiry. Please don’t include passwords or sensitive information.</p>
     <button class="conversion-button email-draft-button" type="submit" hidden>{contactCopy.send}</button>
@@ -54,11 +61,17 @@ import { identity } from "../data/site";
   const success = document.querySelector<HTMLElement>("#submission-success");
   const emailLink = document.querySelector<HTMLAnchorElement>("#open-email");
   const draft = document.querySelector<HTMLElement>("#email-draft");
-  if (form && intent && success && emailLink && draft) {
+  const provider = document.querySelector<HTMLSelectElement>("#email-provider");
+  if (form && intent && success && emailLink && draft && provider) {
     const fields = form.querySelector<HTMLFieldSetElement>("#inquiry-fields");
     if (fields) fields.disabled = false;
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
     if (button) button.hidden = false;
+    const syncProvider = () => {
+      if (button) button.textContent = contactCopy.providers.find((item) => item.value === provider.value)?.button || contactCopy.send;
+    };
+    syncProvider();
+    provider.addEventListener("change", syncProvider);
     const syncIntent = () => {
       form.querySelectorAll<HTMLFieldSetElement>("fieldset[data-intent]").forEach((fieldset) => {
         const active = fieldset.dataset.intent === intent.value;
@@ -74,7 +87,7 @@ import { identity } from "../data/site";
     if (requested && Array.from(intent.options).some((option) => option.value === requested)) intent.value = requested;
     syncIntent();
     intent.addEventListener("change", syncIntent);
-    window.addEventListener("pageshow", syncIntent);
+    window.addEventListener("pageshow", () => { syncIntent(); syncProvider(); });
     const validateBudgets = () => {
       form.querySelectorAll<HTMLFieldSetElement>("[data-budget]").forEach((group) => {
         const min = group.querySelector<HTMLInputElement>('input[name$="Min"]');
@@ -91,6 +104,7 @@ import { identity } from "../data/site";
     form.addEventListener("change", () => { success.hidden = true; });
     document.querySelector("#clear-inquiry")?.addEventListener("click", () => {
       form.reset();
+      syncProvider();
       intent.value = "";
       validateBudgets();
       syncIntent();
@@ -113,12 +127,17 @@ import { identity } from "../data/site";
       const { subject, body } = prepareInquiry(values);
       const status = document.querySelector("#reset-status");
       if (status) status.textContent = "";
-      const href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const href = provider.value === "gmail"
+        ? `https://mail.google.com/mail/?${new URLSearchParams({ view: "cm", fs: "1", to: form.dataset.email || "", su: subject, body })}`
+        : `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       emailLink.href = href;
+      emailLink.target = provider.value === "gmail" ? "_blank" : "_self";
+      emailLink.rel = "noopener noreferrer";
       draft.textContent = `Subject: ${subject}\n\n${body}`;
       success.hidden = false;
       success.focus();
-      window.location.href = href;
+      if (provider.value === "gmail") window.open(href, "_blank", "noopener,noreferrer");
+      else window.location.href = href;
     });
   }
 </script>
@@ -127,6 +146,7 @@ import { identity } from "../data/site";
   label, legend { display: block; margin-bottom: .5rem; font-weight: 650; }
   input, select, textarea { display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: 48px; padding: .75rem; border: 1px solid var(--line); border-radius: 0; color: var(--ink); background: var(--paper); font: inherit; }
   textarea { resize: vertical; }
+  .email-provider { margin-top: 1.5rem; }
   .contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-block: 1.5rem; }
   fieldset { margin-block: 2rem; padding: 1.25rem; border: 1px solid var(--line); min-width: 0; }
   fieldset[hidden] { display: none; }

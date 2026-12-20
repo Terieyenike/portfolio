@@ -40,12 +40,19 @@ export const intents: { value: Intent; label: string; fields: InquiryField[] }[]
 ];
 
 export const contactCopy = {
+  draftIntro: "Choose a request, add a little context, and open a draft in Gmail or your email app.",
+  providerLabel: "Where would you like to send your email?",
+  providerHint: "Gmail opens in your browser. Your default email app opens Apple Mail, Outlook, or whichever app you’ve set up.",
+  providers: [
+    { value: "default", label: "Default email app", button: "Open email draft" },
+    { value: "gmail", label: "Gmail in browser", button: "Open draft in Gmail" },
+  ],
   title: "Let’s make something useful.",
   intro: "Tell me what you have in mind: an article, a paid talk, a role, or another collaboration.",
   messageLabel: "What would you like to work on?",
   messageHint: "Share the goal, audience, and any details that would help us decide on a useful next step.",
   successTitle: "Your email draft is ready.",
-  successMessage: "Your email app should open with the inquiry filled in. Review it and press Send there. Nothing has been sent from this page.",
+  successMessage: "Review your draft in your chosen email service and press Send there. Nothing has been sent from this page.",
   send: "Prepare email draft",
   clear: "I’ve sent it — clear my details",
   cleared: "Your details have been cleared. You can start a new inquiry.",
