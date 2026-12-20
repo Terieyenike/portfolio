@@ -126,7 +126,7 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() || "";
         email: String(values.get("email") || "").trim(),
         message: body,
         botcheck: false,
-      });
+      }, fetch, import.meta.env.DEV ? (details) => console.info(`Contact submission diagnostic ${JSON.stringify(details)}`) : undefined);
       sending = false;
       fields.disabled = false;
       form.removeAttribute("aria-busy");

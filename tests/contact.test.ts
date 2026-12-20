@@ -38,8 +38,14 @@ test("submission sends recipient key, reply email and complete message without c
     assert.equal(url, "https://api.web3forms.com/submit");
     assert.equal(options?.method, "POST");
     assert.equal(options?.credentials, "omit");
-    assert.equal(options?.referrerPolicy, "no-referrer");
-    assert.deepEqual(JSON.parse(String(options?.body)), submission);
+    assert.equal(options?.referrerPolicy, "strict-origin-when-cross-origin");
+    assert.ok(options?.body instanceof FormData);
+    const headers = new Headers(options.headers);
+    assert.equal(headers.get("content-type"), null);
+    assert.equal(headers.get("accept"), "application/json");
+    const { botcheck: _botcheck, ...expected } = submission;
+    assert.deepEqual(Object.fromEntries(options.body), expected);
+    assert.equal(options.body.has("botcheck"), false);
     assert.ok(options?.signal);
     return Response.json({ success: true });
   });
@@ -50,6 +56,8 @@ test("submission sends recipient key, reply email and complete message without c
 test("provider errors and malformed responses never display success or retry", async () => {
   const cases = [
     { response: () => Response.json({ success: false }), expected: "rejected" },
+    { response: () => Response.json({ success: false, message: "Too many requests. Please try later!" }), expected: "limited" },
+    { response: () => Response.json({ success: "true" }), expected: "rejected" },
     { response: () => Response.json({ success: true }, { status: 400 }), expected: "rejected" },
     { response: () => new Response(null, { status: 429 }), expected: "limited" },
     { response: () => new Response(null, { status: 503 }), expected: "uncertain" },
@@ -62,6 +70,24 @@ test("provider errors and malformed responses never display success or retry", a
     let calls = 0;
     assert.equal(await submitInquiry(submission, async () => { calls++; return scenario.response(); }), scenario.expected);
     assert.equal(calls, 1);
+  }
+});
+
+test("diagnostics identify failures without including form data or provider text", async () => {
+  for (const [response, reason] of [
+    [() => new Response(null, { status: 429 }), "rate-limit"],
+    [() => new Response(null, { status: 503 }), "provider-error"],
+    [() => Response.json({ success: false, message: submission.email }), "provider-rejected"],
+    [() => new Response("bad JSON"), "invalid-response"],
+  ] as const) {
+    const diagnostics: unknown[] = [];
+    await submitInquiry(submission, async () => response(), (details) => diagnostics.push(details));
+    assert.equal(diagnostics.length, 1);
+    assert.equal((diagnostics[0] as { reason: string }).reason, reason);
+    const text = JSON.stringify(diagnostics);
+    assert.ok(!text.includes(submission.email));
+    assert.ok(!text.includes(submission.access_key));
+    assert.ok(!text.includes(submission.message));
   }
 });
 

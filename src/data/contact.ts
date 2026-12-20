@@ -41,12 +41,12 @@ export const intents: { value: Intent; label: string; fields: InquiryField[] }[]
 
 export const contactCopy = {
   formIntro: "Choose a request and share a little context. Send your inquiry directly from this page.",
-  privacyNotice: "Web3Forms processes these details to deliver your inquiry to my inbox. Please don’t include passwords or sensitive information.",
+  privacyNotice: "I’ll use these details to reply to your inquiry. Please don’t include sensitive information.",
   unavailable: "Online inquiries aren’t available yet. Please use the email link below.",
   sending: "Sending your inquiry…",
-  sendError: "Your inquiry wasn’t accepted. Your details are still here. Please try again later or use the email link below.",
-  uncertainError: "We couldn’t confirm whether your inquiry was received. Your details are still here. Please check your connection and wait before retrying to avoid duplicates, or use the email link below.",
-  rateLimitError: "The inquiry service has reached a limit. Your details are still here. Please try again later or use the email link below.",
+  sendError: "Your inquiry couldn’t be sent. Your details are saved on this page. Please try later or email me below.",
+  uncertainError: "Delivery couldn’t be confirmed. Your details are saved on this page. Please wait before trying again, or email me below.",
+  rateLimitError: "Too many attempts. Please wait up to an hour or email me below. Your details are saved on this page.",
   title: "Let’s make something useful.",
   intro: "Tell me what you have in mind: an article, a paid talk, a role, or another collaboration.",
   messageLabel: "What would you like to work on?",

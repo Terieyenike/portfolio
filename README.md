@@ -122,6 +122,12 @@ The Web3Forms access key is intentionally public and identifies the receiving fo
 
 The form uses a honeypot and Web3Forms' built-in filtering. The free plan has a monthly quota; check the provider dashboard if submissions stop. Requests never retry automatically. Failed or unconfirmed requests preserve visitor input; confirmed requests show an inline success message. No form details are persisted to browser storage. Submissions are processed by Web3Forms under its privacy policy: https://web3forms.com/privacy.
 
+For browser submissions, send `FormData` without a manual `Content-Type` header. This lets the browser choose the multipart boundary and avoids a JSON CORS preflight. The request shares only the site origin as its cross-origin referrer, not the page path or query string. Development-only diagnostics include a result, HTTP status when available, and failure category; they never include form values, keys, or provider response text.
+
+For delivery QA, use a separate form/key in ignored `.env.local` with the same filtering settings as production. Space out clearly labeled, distinct test messages rather than submitting repeated fixtures in a burst. Provider acceptance is not proof of inbox delivery: verify each request in the provider Inbox and Spam tabs and confirm email arrival. A blocked CORS response cannot reveal its HTTP status to JavaScript, so the page must preserve input and report unconfirmed delivery rather than guessing or retrying. Do not disable spam protection to make a test pass.
+
+Contact and search regressions: `node --import tsx --test tests/contact.test.ts tests/search.test.ts`. Native Node deployment startup and streaming: `node --test tests/search-runtime.test.mjs` (compiles the API as Node ESM into a temporary directory, then runs plain Node without a TypeScript loader).
+
 ---
 
 ## 🌐 Deployment
