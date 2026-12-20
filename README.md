@@ -109,7 +109,18 @@ clicking the open question closes it.
 - **Site settings:** Edit `src/consts.ts` for site title, description, and social links.
 - **Branding:** Replace logo files in `src/assets/img/`.
 - **Colors & styles:** Adjust Tailwind config or CSS as needed.
-- **Contact page:** The email link opens a prefilled Gmail compose window. Visitors add their message and send it from Gmail; no form service or environment variables are required.
+- **Contact page:** Writing, speaking, hiring, and general inquiries submit to Web3Forms without navigating away. A direct email link remains available.
+
+### Connect the contact form
+
+1. Create a free Web3Forms account/form at https://app.web3forms.com/ using the email address that should receive inquiries. Complete its email verification and copy the form access key.
+2. Set `PUBLIC_WEB3FORMS_ACCESS_KEY` in your ignored `.env` file for local development. Restart Astro after changing it.
+3. Before deploying, set the same variable in the hosting project's environment for the intended deployment (Preview for branch review; Production only when approved), then rebuild. This Astro site embeds the value at build time.
+4. Submit an explicitly labeled test inquiry and confirm arrival in the recipient inbox, including spam. Reply should target the visitor's email address. Provider acceptance alone does not prove inbox delivery.
+
+The Web3Forms access key is intentionally public and identifies the receiving form; it is not a secret API credential. Never use a private service API key here. No server, paid plan, or database is required. Without the access key, the online form stays disabled and the direct email link remains available.
+
+The form uses a honeypot and Web3Forms' built-in filtering. The free plan has a monthly quota; check the provider dashboard if submissions stop. Requests never retry automatically. Failed or unconfirmed requests preserve visitor input; confirmed requests show an inline success message. No form details are persisted to browser storage. Submissions are processed by Web3Forms under its privacy policy: https://web3forms.com/privacy.
 
 ---
 
