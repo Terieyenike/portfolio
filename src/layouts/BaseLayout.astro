@@ -5,6 +5,7 @@ import Footer from './components/Footer.astro';
 import BackToTop from '../components/BackToTop.astro';
 import WorkSearch from '../components/WorkSearch.astro';
 import { loadEnv } from 'vite';
+import SpeedInsights from '@vercel/speed-insights/astro';
 
 const { GTAG_MEASUREMENT_ID } = loadEnv(process.env.NODE_ENV || 'production', process.cwd(), '');
 const { title, description, image, canonicalUrl, pageSchema, noIndex, pageType, markdownUrl } = Astro.props;
@@ -45,5 +46,6 @@ const showBackToTop = Astro.url.pathname !== '/contact/';
         </script>
       </>
     }
+		<SpeedInsights />
 	</body>
 </html>
