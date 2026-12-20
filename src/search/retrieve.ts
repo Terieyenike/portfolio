@@ -1,4 +1,4 @@
-import type { SearchChunk, Source } from "./types";
+import type { SearchChunk, Source } from "./types.js";
 
 const stop = new Set(
   "a an the of in on at to for and or with is are was were be been this that it i me my you your he his teri eyenike what which who how can could do does did about some please tell has have had from site work would like there".split(

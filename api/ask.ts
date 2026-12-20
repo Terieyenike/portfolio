@@ -1,7 +1,7 @@
-import index from "../src/search/generated/index.json";
-import { createHandler } from "../src/search/handler";
-import { localStore, redisStore } from "../src/search/storage";
-import type { SearchIndex } from "../src/search/types";
+import index from "../src/search/generated/index.json" with { type: "json" };
+import { createHandler } from "../src/search/handler.js";
+import { localStore, redisStore } from "../src/search/storage.js";
+import type { SearchIndex } from "../src/search/types.js";
 
 const local = localStore();
 const handler = createHandler(index as SearchIndex, () => {

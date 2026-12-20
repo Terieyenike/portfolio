@@ -1,7 +1,7 @@
-import { retrieve, sourcesFor } from "./retrieve";
-import { digest, visitorKey, type SearchStore } from "./storage";
-import { sseFrames } from "./sse";
-import type { SearchIndex, Source } from "./types";
+import { retrieve, sourcesFor } from "./retrieve.js";
+import { digest, visitorKey, type SearchStore } from "./storage.js";
+import { sseFrames } from "./sse.js";
+import type { SearchIndex, Source } from "./types.js";
 
 export const UNKNOWN = "I don't have that on this site";
 export interface SearchConfig {
