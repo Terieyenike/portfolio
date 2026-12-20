@@ -7,8 +7,8 @@ import { searchCopy } from "../../data/search";
 
 <header id="site-header" class="site-header sticky top-0 z-[999] border-b">
   <div class="container mx-auto flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
-    <a href="/" class="site-wordmark flex items-center gap-3" aria-label="Teri Eyenike, home">
-      <span class="site-monogram inline-flex h-10 w-10 items-center justify-center text-sm font-black" aria-hidden="true">TE.</span>
+    <a href="/" class="site-wordmark flex min-w-0 items-center gap-3" aria-label="Teri Eyenike, home">
+      <span class="site-monogram inline-flex h-10 w-10 shrink-0 items-center justify-center text-sm font-black" aria-hidden="true">TE.</span>
       <span class="site-wordmark-copy">
         <span class="block text-sm font-bold leading-tight">Teri Eyenike</span>
       </span>
@@ -22,7 +22,7 @@ import { searchCopy } from "../../data/search";
       ))}
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="flex shrink-0 items-center gap-2">
       {import.meta.env.PUBLIC_WORK_SEARCH_ENABLED !== 'false' && <button type="button" data-work-search class="site-icon-button grid h-11 w-11 place-items-center rounded-full" aria-label={searchCopy.open} title="Search & ask (Ctrl / ⌘ K)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>}
       <a href="/contact/" class="site-contact-link hidden px-4 py-2 text-sm font-semibold sm:inline-flex">Let’s talk <span aria-hidden="true">↗</span></a>
       <button id="themeToggle" class="site-icon-button grid h-11 w-11 place-items-center rounded-full" aria-label="Switch to dark theme" title="Switch color theme">
@@ -54,6 +54,10 @@ import { searchCopy } from "../../data/search";
     backdrop-filter: blur(14px);
   }
   .site-wordmark-copy { display: block; max-width: 12rem; overflow: hidden; white-space: nowrap; opacity: 1; }
+  @media (max-width: 380px) {
+    .site-wordmark-copy { display: none; }
+    .site-wordmark { gap: 0; }
+  }
   .site-header.is-scrolled .site-wordmark-copy { max-width: 0; margin-inline-start: -.75rem; opacity: 0; }
   .site-header.is-scrolled .site-wordmark { gap: 0; }
   .site-monogram {
