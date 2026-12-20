@@ -5,6 +5,7 @@ import "../../styles/global.css";
 import Favicon from "@src/assets/img/favicon.png";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../../consts";
 import { identity } from "../../data/site";
+import { inject } from "@vercel/analytics";
 
 interface Props {
   title: string;
@@ -73,6 +74,8 @@ const siteGraph = [
   ...(pageSchema ? [pageSchema] : []),
 ];
 const structuredData = JSON.stringify({ "@context": "https://schema.org", "@graph": siteGraph }).replace(/</g, "\\u003c");
+
+inject();
 ---
 
 <!-- Global Metadata -->
