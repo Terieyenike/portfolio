@@ -1,6 +1,6 @@
 ---
 import { searchCopy as copy } from "../data/search";
-const aiEnabled = import.meta.env.AI_SEARCH_ENABLED?.trim() === "true";
+const aiEnabled = String(import.meta.env.AI_SEARCH_ENABLED ?? "").trim() === "true";
 ---
 
 <dialog
