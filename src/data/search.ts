@@ -11,6 +11,7 @@ export const searchCopy = {
   answerHeading: "From this site",
   sourcesHeading: "Sources",
   preview: "Source search preview — AI answers are currently off.",
+  sourceOnly: "Search results from this site.",
   generated:
     "AI answer based on this site. Check the linked sources for context.",
   unknown: "I don't have that on this site",

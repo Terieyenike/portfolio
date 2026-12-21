@@ -285,7 +285,9 @@ HMAC-hashed; questions are not logged by the code. The selected answer provider
 receives the question and matching public passages; Redis caches answers and
 public sources under hashed question keys.
 
-`AI_SEARCH_ENABLED=false` is the runtime kill switch for AI requests.
+`AI_SEARCH_ENABLED=false` disables AI on the server at runtime. Rebuild after
+changing this flag so the search UI also uses the correct mode: when built with
+AI disabled, it serves cached source results without calling `/api/ask`.
 `PUBLIC_WORK_SEARCH_ENABLED=false` hides the complete search interface on the
 next build. All content, navigation, and contact options remain available.
 

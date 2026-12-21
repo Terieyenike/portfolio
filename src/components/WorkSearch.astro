@@ -1,5 +1,6 @@
 ---
 import { searchCopy as copy } from "../data/search";
+const aiEnabled = import.meta.env.AI_SEARCH_ENABLED?.trim() === "true";
 ---
 
 <dialog
@@ -7,6 +8,7 @@ import { searchCopy as copy } from "../data/search";
   aria-labelledby="work-search-title"
   aria-describedby="work-search-description"
   data-copy={JSON.stringify(copy)}
+  data-ai-enabled={String(aiEnabled)}
 >
   <div class="work-search-inner">
     <div class="work-search-heading">
@@ -207,6 +209,7 @@ import { searchCopy as copy } from "../data/search";
     const dialog = document.querySelector<HTMLDialogElement>("#work-search");
     if (!dialog) return;
     const copy = JSON.parse(dialog.dataset.copy!) as typeof searchCopy;
+    const aiEnabled = dialog.dataset.aiEnabled === "true";
     const query = dialog.querySelector<HTMLInputElement>("#work-search-query")!;
     const form = dialog.querySelector<HTMLFormElement>("form")!;
     const submit = form.querySelector<HTMLButtonElement>("button")!;
@@ -313,6 +316,13 @@ import { searchCopy as copy } from "../data/search";
         const hits = retrieve(question, await load());
         fallback = sourcesFor(hits);
         if (controller.signal.aborted) return;
+        if (!aiEnabled) {
+          renderSources(fallback);
+          answer.textContent = fallback.length ? copy.passages : copy.unknown;
+          status.textContent = fallback.length ? copy.sourceOnly : "";
+          results.hidden = false;
+          return;
+        }
         const response = await fetch("/api/ask", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
